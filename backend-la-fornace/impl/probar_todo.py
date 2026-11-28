@@ -292,7 +292,7 @@ def correr_e3(run):
     c, _ = ejecutar([sys.executable, 'scripts/stack.py', 'up'], env=extra)
     if c: aviso('el sistema no levanto'); sys.exit(1)
     ejecutar([sys.executable, 'scripts/seed.py'], env=extra)
-    carpeta = RAIZ.parent / 'evaluacion-3' / 'evidencias' / run
+    carpeta = RAIZ.parent / 'informe-evaluacion-3' / 'evidencias' / run
     shutil.rmtree(carpeta, ignore_errors=True)
     c, _ = ejecutar([sys.executable, 'tests/validar_e3.py', run], env=extra, log=SALIDA / f'e3-{run}.txt')
     ejecutar([sys.executable, 'scripts/stack.py', 'down', '--todo'], env=extra, mostrar=False)
@@ -300,7 +300,7 @@ def correr_e3(run):
     with zipfile.ZipFile(zip_, 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(carpeta.rglob('*')):
             if f.is_file(): z.write(f, f.relative_to(RAIZ.parent).as_posix())
-        z.write(SALIDA / f'e3-{run}.txt', f'evaluacion-3/evidencias/{run}/salida-consola.txt')
+        z.write(SALIDA / f'e3-{run}.txt', f'informe-evaluacion-3/evidencias/{run}/salida-consola.txt')
     paso('LISTO')
     info(f'Envie este archivo: {zip_}')
     sys.exit(0)

@@ -4,11 +4,11 @@ Uso:  python scripts/resumen_e3.py --base RUN01 --final RUN02 RUN03 [--regresion
   --base       ejecucion de la linea base (antes de corregir)
   --final      ejecuciones independientes de la version final (deben tener el mismo commit)
   --regresion  nombre que se le da a la bateria completa (lee impl/tests/resultados/*.json de esa corrida)
-Escribe evaluacion-3/resultados.md y evaluacion-3/matriz-trazabilidad.xlsx. No inventa nada: todo sale de los registros."""
+Escribe informe-evaluacion-3/resultados.md y informe-evaluacion-3/matriz-trazabilidad.xlsx. No inventa nada: todo sale de los registros."""
 import sys, json, glob, pathlib, argparse
 
 IMPL = pathlib.Path(__file__).resolve().parents[1]
-E3 = IMPL.parent / 'evaluacion-3'
+E3 = IMPL.parent / 'informe-evaluacion-3'
 ap = argparse.ArgumentParser()
 ap.add_argument('--base', required=True)
 ap.add_argument('--final', nargs='+', required=True)

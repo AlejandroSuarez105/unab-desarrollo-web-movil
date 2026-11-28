@@ -5,7 +5,7 @@ Integrantes: Alejandro Suarez y Alvaro Asencios · Docente: Ernesto Vivanco · E
 
 Backend del **Caso 19 "Sistema de Ventas On-line"**, adaptado a la Pizzería La Fornace (Maipú). Los clientes compran por la web, pagan por una plataforma externa, reciben su boleta por correo y el local despacha los pedidos en orden de llegada.
 
-Este README sirve como informe del proyecto: explica cómo está hecho el backend y enlaza el código, las pruebas y los resultados. El informe completo, con las matrices y diagramas de los 10 módulos de la guía, está en [`INFORME.pdf`](INFORME.pdf) y en los archivos [`modulo-01.md`](modulo-01.md) a [`modulo-10.md`](modulo-10.md).
+Este README sirve como informe del proyecto: explica cómo está hecho el backend y enlaza el código, las pruebas y los resultados. El informe completo, con las matrices y diagramas de los 10 módulos de la guía, está en [`INFORME.pdf`](informe-evaluacion-2/INFORME.pdf) y en los archivos [`modulo-01.md`](informe-evaluacion-2/modulo-01.md) a [`modulo-10.md`](informe-evaluacion-2/modulo-10.md).
 
 > **Qué entregamos.** El profesor indicó que *la entrega de backend es con datos de frontend, no con el frontend integrado*. Por eso probamos el backend por su API con los datos y los flujos del frontend de la Evaluación 1: los 12 productos de `js/data.js` están cargados tal cual en `inventory`. La carpeta [`impl/frontend/`](impl/frontend/) es una demostración opcional que usa la misma API.
 >
@@ -13,7 +13,15 @@ Este README sirve como informe del proyecto: explica cómo está hecho el backen
 
 ---
 
-> **Unidad 3:** el informe de integración y validación con evidencias está en [`evaluacion-3/`](evaluacion-3/README.md).
+## Qué hay en esta carpeta
+
+| Carpeta | Qué es | Evaluación |
+| --- | --- | --- |
+| [`impl/`](impl/) | **Código de la aplicación**: servicios del backend, API Gateway, GraphQL Gateway, frontend integrado (12 páginas), Docker Compose, scripts para levantar el sistema y pruebas automáticas. | 2, con cambios de la 3 |
+| [`informe-evaluacion-2/`](informe-evaluacion-2/) | **Informe de la Evaluación 2**: `INFORME.pdf`, los 10 módulos de la guía (`modulo-01.md` a `modulo-10.md`), la explicación del código y los diagramas del sistema (`diagramas/`). | 2 |
+| [`informe-evaluacion-3/`](informe-evaluacion-3/README.md) | **Informe de la Evaluación 3** (integración frontend–backend validada con evidencias): informe, bitácora, resultados, matriz de trazabilidad y evidencias de cada ejecución (RUN01 a RUN04). | 3 |
+
+Versiones: la Evaluación 2 tal como se entregó es el tag `v2.0`; la Evaluación 3 es `v3.0` (pruebas) y `v3.1` (correcciones). Este README es el informe de la Evaluación 2.
 
 ## Contenido
 
@@ -50,7 +58,7 @@ Una sola ejecución de `python probar_todo.py` en Windows, el 8 de noviembre de 
 | Compose: red privada | 18/18 | Acceso directo rechazado, cada sistema solo entra a su base, compra completa dentro de la red | [`prueba_compose_interna.py`](impl/tests/prueba_compose_interna.py) | [`compose_interna.json`](impl/tests/resultados/compose_interna.json) |
 | **Docker Compose** | **28/28** | | | |
 
-Versiones del entorno de la ejecución: [`entorno.txt`](impl/tests/resultados/entorno.txt). Capturas y salidas: [`impl/tests/evidencia/`](impl/tests/evidencia/). Las tablas caso por caso están en el [Módulo 10, sección 10.9](modulo-10.md#109-resultados-de-las-pruebas).
+Versiones del entorno de la ejecución: [`entorno.txt`](impl/tests/resultados/entorno.txt). Capturas y salidas: [`impl/tests/evidencia/`](impl/tests/evidencia/). Las tablas caso por caso están en el [Módulo 10, sección 10.9](informe-evaluacion-2/modulo-10.md#109-resultados-de-las-pruebas).
 
 ---
 
@@ -99,7 +107,7 @@ Para probar a mano por API (registro, catálogo, pedido, pago firmado, boleta y 
 
 ## Arquitectura
 
-![Implementación entregada](diagramas/diagrama-10-1-implementacion.png)
+![Implementación entregada](informe-evaluacion-2/diagramas/diagrama-10-1-implementacion.png)
 
 - **Un único punto de entrada.** Todo lo que viene de Internet entra por el **API Gateway** (`https://127.0.0.1:8443`). Ahí se valida el token, se aplica la política de la ruta y se reenvía solo a destinos declarados.
 - **Siete sistemas privados**, cada uno con su propia base de datos:
@@ -115,55 +123,55 @@ Para probar a mano por API (registro, catálogo, pedido, pago firmado, boleta y 
 - **ActiveMQ** lleva las órdenes de despacho de `orders` a `dispatch` en una cola persistente. Si el broker cae, el pedido igual queda pagado y la orden se envía cuando vuelve.
 - **Adaptadores de prueba** de la plataforma de pago y del correo. Conservan el contrato, la autenticación por clave y la firma del aviso. Usamos adaptadores porque Servipag no tiene un entorno de prueba público.
 
-En Docker Compose hay dos redes. La red `publica` tiene solo el gateway, el frontend y la pasarela de prueba. La red `privada` es `internal: true`, sin salida a Internet, y contiene todo lo demás. Mapa de componentes: [Módulo 3](modulo-03.md). Fronteras de confianza: [Módulo 5](modulo-05.md).
+En Docker Compose hay dos redes. La red `publica` tiene solo el gateway, el frontend y la pasarela de prueba. La red `privada` es `internal: true`, sin salida a Internet, y contiene todo lo demás. Mapa de componentes: [Módulo 3](informe-evaluacion-2/modulo-03.md). Fronteras de confianza: [Módulo 5](informe-evaluacion-2/modulo-05.md).
 
 ---
 
 ## Diagramas
 
-Cada diagrama se explica en su módulo. Aquí están los principales. Los demás, con su fuente editable (`.puml`) y en `.svg`, están en [`diagramas/`](diagramas/).
+Cada diagrama se explica en su módulo. Aquí están los principales. Los demás, con su fuente editable (`.puml`) y en `.svg`, están en [`diagramas/`](informe-evaluacion-2/diagramas/).
 
 ### Componentes y red
 
-Los sistemas, el API Gateway, Vault y el broker, y qué se conecta con qué ([Módulo 3](modulo-03.md)).
+Los sistemas, el API Gateway, Vault y el broker, y qué se conecta con qué ([Módulo 3](informe-evaluacion-2/modulo-03.md)).
 
-![Componentes](diagramas/diagrama-3-1-componentes.png)
+![Componentes](informe-evaluacion-2/diagramas/diagrama-3-1-componentes.png)
 
-Fronteras de confianza: qué zona confía en cuál y dónde se valida ([Módulo 5](modulo-05.md)).
+Fronteras de confianza: qué zona confía en cuál y dónde se valida ([Módulo 5](informe-evaluacion-2/modulo-05.md)).
 
-![Fronteras de confianza](diagramas/diagrama-5-2-fronteras.png)
+![Fronteras de confianza](informe-evaluacion-2/diagramas/diagrama-5-2-fronteras.png)
 
 ### Flujos principales
 
-Cómo se crea un pedido, de la validación del token a la orden de despacho ([Módulo 3](modulo-03.md)).
+Cómo se crea un pedido, de la validación del token a la orden de despacho ([Módulo 3](informe-evaluacion-2/modulo-03.md)).
 
-![Secuencia del pedido](diagramas/diagrama-3-2-secuencia-pedido.png)
+![Secuencia del pedido](informe-evaluacion-2/diagramas/diagrama-3-2-secuencia-pedido.png)
 
-Cómo se paga: redirección a la pasarela, aviso firmado y confirmación de la venta ([Módulo 3](modulo-03.md)).
+Cómo se paga: redirección a la pasarela, aviso firmado y confirmación de la venta ([Módulo 3](informe-evaluacion-2/modulo-03.md)).
 
-![Secuencia del pago](diagramas/diagrama-3-3-secuencia-pago.png)
+![Secuencia del pago](informe-evaluacion-2/diagramas/diagrama-3-3-secuencia-pago.png)
 
-Cómo se decide el acceso a un recurso, con los casos permitido y denegado ([Módulo 5](modulo-05.md)).
+Cómo se decide el acceso a un recurso, con los casos permitido y denegado ([Módulo 5](informe-evaluacion-2/modulo-05.md)).
 
-![Secuencia de acceso](diagramas/diagrama-5-3-secuencia-acceso.png)
+![Secuencia de acceso](informe-evaluacion-2/diagramas/diagrama-5-3-secuencia-acceso.png)
 
-Consulta de un pedido por GraphQL, con la política por rol y por campo ([Módulo 8](modulo-08.md)).
+Consulta de un pedido por GraphQL, con la política por rol y por campo ([Módulo 8](informe-evaluacion-2/modulo-08.md)).
 
-![Secuencia GraphQL](diagramas/diagrama-8-1-secuencia-graphql.png)
+![Secuencia GraphQL](informe-evaluacion-2/diagramas/diagrama-8-1-secuencia-graphql.png)
 
 ### Datos y credenciales
 
-Dominio y entidades del negocio ([Módulo 2](modulo-02.md)).
+Dominio y entidades del negocio ([Módulo 2](informe-evaluacion-2/modulo-02.md)).
 
-![Dominio](diagramas/diagrama-2-1-dominio.png)
+![Dominio](informe-evaluacion-2/diagramas/diagrama-2-1-dominio.png)
 
-Qué sistema es dueño de cada dato ([Módulo 2](modulo-02.md)).
+Qué sistema es dueño de cada dato ([Módulo 2](informe-evaluacion-2/modulo-02.md)).
 
-![Servicios y entidades](diagramas/diagrama-2-3-servicios-entidades.png)
+![Servicios y entidades](informe-evaluacion-2/diagramas/diagrama-2-3-servicios-entidades.png)
 
-Quién puede leer cada secreto en Vault ([Módulo 6](modulo-06.md)).
+Quién puede leer cada secreto en Vault ([Módulo 6](informe-evaluacion-2/modulo-06.md)).
 
-![Credenciales](diagramas/diagrama-6-1-credenciales.png)
+![Credenciales](informe-evaluacion-2/diagramas/diagrama-6-1-credenciales.png)
 
 ---
 
@@ -192,7 +200,7 @@ Todo el código está en [`impl/`](impl/). Los 7 sistemas y el API Gateway está
 | Despliegue | [`docker-compose.yml`](impl/docker-compose.yml), [`scripts/compose.py`](impl/scripts/compose.py), [`scripts/stack.py`](impl/scripts/stack.py) | Compose con redes pública y privada, o procesos locales. | — |
 | Preparación | [`scripts/vault_init.py`](impl/scripts/vault_init.py), [`scripts/mongo_usuarios.py`](impl/scripts/mongo_usuarios.py), [`scripts/certs.sh`](impl/scripts/certs.sh), [`scripts/seed.py`](impl/scripts/seed.py) | Secretos al azar en Vault con una política por componente, usuarios de MongoDB, CA y certificados TLS propios, y datos ficticios. | — |
 
-Qué había en el material del curso, qué agregamos y por qué: [`EXPLICACION-DEL-CODIGO.md`](EXPLICACION-DEL-CODIGO.md).
+Qué había en el material del curso, qué agregamos y por qué: [`EXPLICACION-DEL-CODIGO.md`](informe-evaluacion-2/EXPLICACION-DEL-CODIGO.md).
 
 ---
 
@@ -210,7 +218,7 @@ Qué había en el material del curso, qué agregamos y por qué: [`EXPLICACION-D
 | Fuerza bruta | 5 intentos fallidos bloquean la cuenta 15 minutos, más límites por IP en el gateway. | `auth/main.py`, `api_gateway/main.py` | GW-RL |
 | Datos personales en los registros | Las líneas de registro no llevan cuerpos, cabeceras, tokens ni datos personales. | `base.py` | CMP-12, T-DAT |
 
-Matriz completa de datos sensibles: [Módulo 7](modulo-07.md). Inventario de secretos: [Módulo 6](modulo-06.md).
+Matriz completa de datos sensibles: [Módulo 7](informe-evaluacion-2/modulo-07.md). Inventario de secretos: [Módulo 6](informe-evaluacion-2/modulo-06.md).
 
 ---
 
@@ -218,7 +226,7 @@ Matriz completa de datos sensibles: [Módulo 7](modulo-07.md). Inventario de sec
 
 Las suites están en [`impl/tests/`](impl/tests/) y la carga en [`impl/carga/`](impl/carga/). Cada suite escribe lo que realmente observó en `impl/tests/resultados/<suite>.json`. Las pruebas no se marcan como OK a mano.
 
-Ejemplo de la regla que pide la guía: un cliente consulta su pedido y obtiene 200; otra cuenta consulta el mismo pedido y obtiene 404, sin datos. La secuencia está en el [diagrama 10.2](diagramas/diagrama-10-2-consulta-pedido.png) y la transcripción con `requestId` en [`demo-flujos.md`](impl/tests/evidencia/demo-flujos.md).
+Ejemplo de la regla que pide la guía: un cliente consulta su pedido y obtiene 200; otra cuenta consulta el mismo pedido y obtiene 404, sin datos. La secuencia está en el [diagrama 10.2](informe-evaluacion-2/diagramas/diagrama-10-2-consulta-pedido.png) y la transcripción con `requestId` en [`demo-flujos.md`](impl/tests/evidencia/demo-flujos.md).
 
 En Compose también probamos a mano la caída de `dispatch` y la del broker. El pedido sigue quedando pagado y la orden llega cuando el servicio vuelve. Las capturas son `compose-00` a `compose-06` en [`impl/tests/evidencia/`](impl/tests/evidencia/).
 
@@ -265,31 +273,31 @@ La transcripción completa de los flujos, con `requestId`, está en [`demo-flujo
 
 | Módulo | Contenido |
 | --- | --- |
-| [1. Servicios derivados del frontend](modulo-01.md) | Portada, pantallas, brechas, los 35 servicios con contrato y ejemplo JSON |
-| [2. Clases y cardinalidades](modulo-02.md) | UML del dominio, servicios y DTO, y la regla detrás de cada multiplicidad |
-| [3. Sistemas e integraciones](modulo-03.md) | Matriz de sistemas, intercambios, mapa de componentes y secuencias |
-| [4. Stakeholders y permisos HTTP](modulo-04.md) | Stakeholders y matriz de permisos por ruta, verbo y condición |
-| [5. Clases del API Gateway](modulo-05.md) | UML del gateway, políticas, fronteras de confianza |
-| [6. Rutas y secretos](modulo-06.md) | Las 36 rutas e inventario simbólico de secretos |
-| [7. Datos sensibles](modulo-07.md) | Clasificación, protección, sesiones, retención |
-| [8. GraphQL](modulo-08.md) | Schema, resolvers, autorización por campo, límites |
-| [9. Analítica y gRPC](modulo-09.md) | ADR de no aplicabilidad y mediciones de carga |
-| [10. Backend completo](modulo-10.md) | Implementación, ejecución, resultados, defectos corregidos y limitaciones |
+| [1. Servicios derivados del frontend](informe-evaluacion-2/modulo-01.md) | Portada, pantallas, brechas, los 35 servicios con contrato y ejemplo JSON |
+| [2. Clases y cardinalidades](informe-evaluacion-2/modulo-02.md) | UML del dominio, servicios y DTO, y la regla detrás de cada multiplicidad |
+| [3. Sistemas e integraciones](informe-evaluacion-2/modulo-03.md) | Matriz de sistemas, intercambios, mapa de componentes y secuencias |
+| [4. Stakeholders y permisos HTTP](informe-evaluacion-2/modulo-04.md) | Stakeholders y matriz de permisos por ruta, verbo y condición |
+| [5. Clases del API Gateway](informe-evaluacion-2/modulo-05.md) | UML del gateway, políticas, fronteras de confianza |
+| [6. Rutas y secretos](informe-evaluacion-2/modulo-06.md) | Las 36 rutas e inventario simbólico de secretos |
+| [7. Datos sensibles](informe-evaluacion-2/modulo-07.md) | Clasificación, protección, sesiones, retención |
+| [8. GraphQL](informe-evaluacion-2/modulo-08.md) | Schema, resolvers, autorización por campo, límites |
+| [9. Analítica y gRPC](informe-evaluacion-2/modulo-09.md) | ADR de no aplicabilidad y mediciones de carga |
+| [10. Backend completo](informe-evaluacion-2/modulo-10.md) | Implementación, ejecución, resultados, defectos corregidos y limitaciones |
 
-Diagramas editables (`.puml`) y en imagen (`.svg`, `.png`): [`diagramas/`](diagramas/).
+Diagramas editables (`.puml`) y en imagen (`.svg`, `.png`): [`diagramas/`](informe-evaluacion-2/diagramas/).
 
 ---
 
 ## Decisiones y limitaciones
 
-- **Sin servicio de analítica ni gRPC.** El caso es un solo local, con un reporte de ventas de 1 a 2 consultas al día. Medimos la alternativa implementada: el reporte de 92 días responde en p95 de unos 40 ms con 13.800 ventas, y en el mismo orden con 138.000 (C5 y C6). La decisión está en los ADR del [Módulo 9](modulo-09.md).
-- **Stack del curso en vez de Oracle y .NET.** El Caso 19 pide Oracle y .NET o J2EE. Usamos el stack de los laboratorios del curso (FastAPI, Node, MongoDB). Lo declaramos en el [Módulo 1](modulo-01.md).
+- **Sin servicio de analítica ni gRPC.** El caso es un solo local, con un reporte de ventas de 1 a 2 consultas al día. Medimos la alternativa implementada: el reporte de 92 días responde en p95 de unos 40 ms con 13.800 ventas, y en el mismo orden con 138.000 (C5 y C6). La decisión está en los ADR del [Módulo 9](informe-evaluacion-2/modulo-09.md).
+- **Stack del curso en vez de Oracle y .NET.** El Caso 19 pide Oracle y .NET o J2EE. Usamos el stack de los laboratorios del curso (FastAPI, Node, MongoDB). Lo declaramos en el [Módulo 1](informe-evaluacion-2/modulo-01.md).
 - **Pago y correo con adaptadores de prueba.** Para pasar a un proveedor real basta cambiar la URL y la clave en Vault.
 - **Token en `sessionStorage`** en el frontend de demostración, con una CSP que limita adónde puede enviar datos un script inyectado.
 - **MongoDB con usuarios solo en Compose.** En modo local corre sin autenticación.
 - **Vault en modo desarrollo.**
 
-Lista completa, con el efecto de cada una: [Módulo 10, sección 10.11](modulo-10.md#1011-diferencias-con-el-diseño-y-limitaciones). Defectos que encontraron las pruebas y corregimos: [sección 10.10](modulo-10.md#1010-defectos-que-encontraron-las-pruebas-y-se-corrigieron).
+Lista completa, con el efecto de cada una: [Módulo 10, sección 10.11](informe-evaluacion-2/modulo-10.md#1011-diferencias-con-el-diseño-y-limitaciones). Defectos que encontraron las pruebas y corregimos: [sección 10.10](informe-evaluacion-2/modulo-10.md#1010-defectos-que-encontraron-las-pruebas-y-se-corrigieron).
 
 ---
 
@@ -298,10 +306,12 @@ Lista completa, con el efecto de cada una: [Módulo 10, sección 10.11](modulo-1
 ```
 .
 ├── README.md                    este archivo
-├── INFORME.pdf                  informe completo (portada, índice y 10 módulos)
-├── modulo-01.md … modulo-10.md  el informe por módulo
-├── EXPLICACION-DEL-CODIGO.md    qué había, qué agregamos y por qué
-├── diagramas/                   13 diagramas en .puml, .svg y .png
+├── informe-evaluacion-2/
+│   ├── INFORME.pdf              informe completo (portada, índice y 10 módulos)
+│   ├── modulo-01.md … modulo-10.md  el informe por módulo
+│   ├── EXPLICACION-DEL-CODIGO.md    qué había, qué agregamos y por qué
+│   └── diagramas/               13 diagramas en .puml, .svg y .png
+├── informe-evaluacion-3/        informe, resultados y evidencias de la Evaluación 3
 └── impl/
     ├── README.md                instalación de las dos formas de ejecución
     ├── GUIA-DE-PRUEBA.md        recorrido por API con curl

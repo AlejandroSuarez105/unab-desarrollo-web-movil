@@ -132,7 +132,7 @@ sequenceDiagram
     N->>P: paga (doble de prueba)
     P->>G: aviso firmado HMAC
     G->>Y: aviso (payments verifica la firma y registra la venta)
-    Y->>O: confirma el pago; orders publica la orden en la cola de despacho
+    Y->>O: confirma el pago, y orders publica la orden en la cola de despacho
 ```
 
 El diagrama completo de componentes es el [10.1 de la Unidad 2](../diagramas/diagrama-10-1-implementacion.png).

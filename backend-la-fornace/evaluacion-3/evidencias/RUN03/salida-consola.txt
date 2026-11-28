@@ -1,0 +1,43 @@
+$ C:\Users\Alejandro\Desktop\unab-desarrollo-web-movil\backend-la-fornace\impl\.venv\Scripts\python.exe tests/validar_e3.py RUN03
+-> PR01 Catalogo: la pantalla muestra los productos de la base (escritorio) (1366x768)
+   APROBADA  pantalla muestra 8 productos; base tiene 8; nombres y precios iguales=True; GET /products -> 200 
+-> PR02 Catalogo con inventory-service detenido (menu y carrito) (1366x768)
+   APROBADA  GET /products -> [503, 503]; menu: mensaje de error visible=True, la grilla dice "No hay productos disponibles por ahora"=False; carrito: mensaje de error=True, 
+-> PR03 Catalogo se recupera al volver inventory-service (1366x768)
+   APROBADA  con inventory-service reiniciado el menu vuelve a mostrar 8 productos 
+-> PR04 Compra completa: pedido, pago y verificacion en otra sesion (escritorio) (1366x768)
+   APROBADA  pedido ped_0001: pantalla "Pago confirmado. Tu pedido está en cola "; total carrito=16980, total en base=16980; estado en base=pagado; ventas=1; stock {'prod_00 
+-> PR05 Pedido con comuna fuera de cobertura (1366x768)
+   APROBADA  POST /orders -> [422]; mensaje: "Solo despachamos dentro de 3 km del local. (código de soporte: req_4d47deb34e2c)"; pedidos en la base 1 -> 1 
+-> PR06 Reintento del mismo pedido con la misma Idempotency-Key (1366x768)
+   APROBADA  primer envio -> ped_0002, segundo envio -> ped_0002; pedidos en la base 1 -> 2 
+-> PR07 Confirmar pedido con inventory-service detenido y reintentar al volver (1366x768)
+   APROBADA  POST /orders -> [503, 201]; mensaje con inventory caido: "No pudimos reservar tu pedido. Intenta de nuevo en un momento. (código de soporte: req_f8c85496a835)"; 
+-> PR08 Detalle del pedido propio por GraphQL coincide con la base (escritorio) (1366x768)
+   APROBADA  pedido ped_0001: estado en base=pagado, total en base=16980; el detalle muestra ese estado y total=True; llamadas GraphQL=1 
+-> PR09 Otro cliente intenta ver y anular un pedido ajeno (1366x768)
+   APROBADA  pedro intenta ver y anular ped_0001 (de camila): REST 404 NO_ENCONTRADO, GraphQL NO_ENCONTRADO, anular 404 NO_ENCONTRADO; pedido sin cambios=True 
+-> PR10 Sin sesion y con sesion vencida (1366x768)
+   APROBADA  sin sesion: redirige a index.html?login=1; sesion vencida: mensaje "Tu sesión venció o no es válida. Inicia sesión de nuevo. (código de soporte: req_b67ba108812 
+-> PR11 Cliente intenta entrar al panel y pedir el reporte de ventas (1366x768)
+   APROBADA  cliente abre panel.html: termina en index.html?login=1; pide el reporte de ventas: 403 SIN_PERMISO 
+-> PR12 Detalle por GraphQL con inventory-service detenido (1366x768)
+   APROBADA  GraphQL devolvio datos parciales=True con errores ['SUBSISTEMA_NO_DISPONIBLE ', 'SUBSISTEMA_NO_DISPONIBLE ']; la pantalla avisa que falta informacion=True 
+-> PR13 Consulta GraphQL que supera el limite de costo (1366x768)
+   APROBADA  consulta con 3 alias del detalle completo: codigos=['LIMITE_COSTO'], datos=None 
+-> PR14 Catalogo: la pantalla muestra los productos de la base (movil) (390x844)
+   APROBADA  pantalla muestra 8 productos; base tiene 8; nombres y precios iguales=True; GET /products -> 200; sin desplazamiento horizontal=True 
+-> PR15 Compra completa (movil) (390x844)
+   APROBADA  pedido ped_0005: pantalla "Pago confirmado. Tu pedido está en cola "; total carrito=16980, total en base=16980; estado en base=pagado; ventas=1; stock {'prod_00 
+-> PR16 Detalle del pedido propio por GraphQL (movil) (390x844)
+   APROBADA  pedido ped_0005: estado en base=pagado, total en base=16980; el detalle muestra ese estado y total=True; llamadas GraphQL=1; sin desplazamiento horizontal=True 
+-> PR17 Pedido con comuna fuera de cobertura (movil) (390x844)
+   APROBADA  POST /orders -> [422]; mensaje: "Solo despachamos dentro de 3 km del local. (código de soporte: req_d3f9233b8513)"; pedidos en la base 4 -> 4; sin desplazamient 
+-> PR18 El cliente vuelve a la pasarela y aprueba otra vez el mismo pago (1366x768)
+   APROBADA  pedido ped_0006: avisos de pago recibidos=2; ventas=1; pago aprobado; pedido pagado; stock {'prod_001': 37, 'prod_002': 36} -> {'prod_001': 36, 'prod_002': 35} 
+-> PR19 Cliente pide por GraphQL un campo reservado al personal (1366x768)
+   APROBADA  cliente pide clienteNombre (solo para el personal) de su pedido ped_0006: codigos=['CAMPO_NO_AUTORIZADO'], datos=None 
+-> PR20 Mi cuenta con orders-service detenido y al volver (1366x768)
+   APROBADA  con orders detenido: perfil "Camila Rojas Pérez" (igual a la base=True), pedidos: "No pudimos cargar tus pedidos ahora."; al volver orders: pedidos visibles=Tru 
+
+RUN03: {'aprobada': 20, 'fallida': 0, 'bloqueada': 0, 'no ejecutada': 0}  ->  C:\Users\Alejandro\Desktop\unab-desarrollo-web-movil\backend-la-fornace\evaluacion-3\evidencias\RUN03

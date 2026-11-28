@@ -1,0 +1,11 @@
+# lineas con requestId req_13706796c164
+api-gateway          {"ts": "2026-11-27T22:16:08", "servicio": "api-gateway", "evento": "pide_validacion_auth", "requestId": "req_13706796c164", "destino": "auth-service /internal/introspect"}
+api-gateway          {"ts": "2026-11-27T22:16:08", "servicio": "api-gateway", "evento": "auth_responde", "requestId": "req_13706796c164", "tokenValido": true, "cuentaId": "cta_0002", "rol": "cliente"}
+api-gateway          {"ts": "2026-11-27T22:16:08", "servicio": "api-gateway", "evento": "enrutado", "requestId": "req_13706796c164", "ruta": "R12", "destino": "orders", "rutaInterna": "/orders", "secreto": "services/gateway-to-orders", "respuesta": 201}
+api-gateway          {"ts": "2026-11-27T22:16:08", "servicio": "api-gateway", "evento": "acceso", "requestId": "req_13706796c164", "verbo": "POST", "ruta": "/api/v1/orders", "estado": 201, "ms": 21, "cuentaId": "cta_0002"}
+auth-service         {"ts": "2026-11-27T22:16:08", "servicio": "auth-service", "evento": "secreto_aceptado", "requestId": "req_13706796c164", "llamador": "api-gateway", "secreto": "services/gateway-introspect"}
+auth-service         {"ts": "2026-11-27T22:16:08", "servicio": "auth-service", "evento": "db_consulta", "requestId": "req_13706796c164", "base": "auth_db", "coleccion": "sesiones", "encontrada": true}
+auth-service         {"ts": "2026-11-27T22:16:08", "servicio": "auth-service", "evento": "token_validado", "requestId": "req_13706796c164", "pidio": "api-gateway", "valido": true, "cuentaId": "cta_0002", "rol": "cliente"}
+auth-service         {"ts": "2026-11-27T22:16:08", "servicio": "auth-service", "evento": "acceso", "requestId": "req_13706796c164", "verbo": "POST", "ruta": "/internal/introspect", "estado": 200, "ms": 3, "cuentaId": null}
+orders-service       {"ts": "2026-11-27T22:16:08", "servicio": "orders-service", "evento": "secreto_aceptado", "requestId": "req_13706796c164", "llamador": "api-gateway", "secreto": "services/gateway-to-orders"}
+orders-service       {"ts": "2026-11-27T22:16:08", "servicio": "orders-service", "evento": "acceso", "requestId": "req_13706796c164", "verbo": "POST", "ruta": "/orders", "estado": 201, "ms": 8, "cuentaId": "cta_0002"}

@@ -1,0 +1,328 @@
+$ C:\Users\Alejandro\Desktop\unab-desarrollo-web-movil\backend-la-fornace\impl\.venv\Scripts\python.exe scripts/run_tests.py
+
+===== Reinicio: detener, borrar datos y registros =====
+detenido
+
+===== Arranque (limites del gateway multiplicados por 50 para las pruebas funcionales) =====
+certificados en C:\Users\Alejandro\Desktop\unab-desarrollo-web-movil\backend-la-fornace\impl\.run\certs
+{"secretos_creados_o_rotados": 30, "componentes_con_token": 11}
+correo-prueba          puerto 9202  OK
+pasarela-prueba        puerto 9201  OK
+notifications-service  puerto 9107  OK
+auth-service           puerto 9101  OK
+inventory-service      puerto 9103  OK
+dispatch-service       puerto 9106  OK
+clients-service        puerto 9102  OK
+orders-service         puerto 9104  OK
+payments-service       puerto 9105  OK
+graphql-gateway        puerto 9108  OK
+api-gateway            puerto 8443  OK
+frontend               puerto 8080  OK
+
+===== Datos de ejemplo (ficticios) =====
+{"personal": 4, "clientes": 2, "productos": 12}
+
+===== Suite seguridad =====
+[OK   ] T-AUT-01: Cliente B consulta pedido de A (S14): 404 identico a un pedido inexistente -> ajeno=404 NO_ENCONTRADO; inexistente=404
+[OK   ] T-AUT-02: Cliente A consulta su pedido (S14): 200 -> 200 estado=pagado
+[OK   ] T-AUT-03: Anular pedido ajeno (404) y propio en_preparacion (409) -> ajeno=404, en_preparacion=409 TRANSICION_INVALIDA
+[OK   ] T-AUT-04: Cliente A... B pide boleta de pedido de A (S23): 404 -> 404 NO_ENCONTRADO
+[OK   ] T-AUT-05: Cliente intenta DELETE y POST de producto: 403 -> DELETE=403, POST=403
+[OK   ] T-AUT-06: Visitante: catalogo 200 sin stock; pedido 401 -> catalogo=200, pedido=401
+[OK   ] T-AUT-07: encargado_despachos no anula (403); nadie pasa a pagado por S17 (409) -> anular=403, a pagado=[409, 409]
+[OK   ] T-AUT-09: Dueno: lista de pedidos 403 y reporte 200 -> S16=403, S34=200
+[OK   ] T-AUT-10: Cabecera X-Authenticated-Roles del navegador se descarta: 403 con el rol real -> 403 SIN_PERMISO
+[OK   ] T-AUT-11: Llamada directa a orders sin secreto (401) y con secreto sin identidad (401) -> sin secreto=401, sin identidad=401
+[OK   ] T-AUT-12: clients-service llama a payment-confirmation de orders: 403 -> 403 LLAMADOR_NO_PERMITIDO
+[OK   ] T-AUT-13: Introspeccion no se expone por el gateway: 404 -> 404
+[OK   ] T-AUT-14: Administrador no se da de baja (409) ni se cambia el rol del ultimo admin (409) -> baja=409 NO_PUEDE_ELIMINARSE, rol=409 ULTIMO_ADMINISTRADOR
+[OK   ] T-AUT-08a: Webhook sin firma, con firma invalida y con marca de tiempo vieja: 401 y el pedido no cambia -> 401,401,401; estado=pendiente_pago
+[OK   ] T-DAT-06a-b: Aviso sin firma y con marca de tiempo de hace mas de 5 minutos: 401 -> 401,401
+[OK   ] T-DAT-06c: Firma valida con monto distinto: 200, pago observado y pedido sin cambios -> webhook=200, pago=observado, pedido=pendiente_pago
+[OK   ] T-AUT-08b: Webhook valido: 200 y el pedido pasa a pagado -> webhook=200, pagado=True
+[OK   ] T-DAT-06d: Mismo eventoId dos veces: un solo pagado y una sola venta -> segundo aviso=200, ventas=1
+[OK   ] T-DAT-06e: Cliente intenta PATCH estado=pagado: 403 -> 403
+[OK   ] T-DAT-06f: POST /orders con total, estado y rol falsos: precio del catalogo y pendiente_pago -> 201 total=8990 (catalogo=8990) estado=pendiente_pago
+[OK   ] T-DAT-01: Catalogo anonimo: 200, campos publicos, sin stock ni retirados -> 200, 12 productos
+[OK   ] T-DAT-02: Sin token, token inventado y token cerrado (S02): 401 con formato de error -> [401, 401, 401]
+[OK   ] T-DAT-03: Rutas de administracion con cliente y cajero: 403; segunda barrera en inventory: 403 -> gateway=[403, 403, 403], directo=403
+[OK   ] T-DAT-04: Pedido ajeno por S14, S23 y S20: 404 identico al inexistente -> [404, 404, 404]
+[OK   ] T-DAT-05: Acceso directo sin identidad autorizada: (b) sin secreto, (c) secreto de otro destino, (d) sin usuario, (e) graphql: 401 -> [401, 401, 401, 401, 401]
+[OK   ] T-DAT-07: Contrasena y hash no salen en respuestas; en la base solo hay hash bcrypt -> hash=$2b$12$... (bcrypt), campos=['_id', 'correo', 'creadoEn', 'estado', 'hash', 'id', 'nombre', 'rol']
+[OK   ] T-DAT-08: Sesion revocada de inmediato: logout, baja de cliente (S29), cambio de rol (S32) y baja de usuario (S33) -> antes=200; logout=401, baja cliente=401, cambio rol=401, baja usuario=401
+[OK   ] T-DAT-10: Campos minimos por rol: S16 sin RUN/correo/telefono, S34 sin datos de clientes, S18 sin precios/RUN/correo -> S16=True, S34=True, S18=True
+[OK   ] T-DAT-09: Registros de todos los componentes sin contrasena, token, correo, RUN, telefono, direccion ni secretos -> 15 valores buscados en 25 archivos; coincidencias=0
+[OK   ] T-DAT-11: Sin secretos ni valores de Vault en frontend, codigo e informe -> archivos revisados; coincidencias=0
+[OK   ] T-DAT-12: Token vencido (vigencia de prueba de 3 s): 401 -> antes=200, despues=401 TOKEN_INVALIDO
+[OK   ] T-DAT-13: Cinco fallos devuelven 401 y el sexto 429 con Retry-After de 15 minutos; correo inexistente igual que contrasena mala -> [401, 401, 401, 401, 401, 429], Retry-After=900
+== seguridad: 32/32 OK
+
+===== Suite negocio =====
+[OK   ] CT-S01-P: S01: login valido: 200 con token -> 200 claves=['access_token', 'expires_in', 'nombre', 'rol', 'token_type']
+[OK   ] CT-S01-N: S01: contrasena incorrecta: 401 CREDENCIALES_INVALIDAS -> 401 CREDENCIALES_INVALIDAS
+[OK   ] CT-S02-P: S02: logout: 204 -> 204
+[OK   ] CT-S02-N: S02: el token cerrado ya no sirve: 401 -> 401
+[OK   ] CT-S03-P: S03: registro valido: 201 pendiente_verificacion -> 201 pendiente_verificacion
+[OK   ] CT-S03-N: S03: RUN repetido 409 y RUN invalido 400 -> repetido=409 RUN_DUPLICADO, invalido=400
+[OK   ] CT-S04-P: S04: verificacion con el enlace del correo: 200 -> 200
+[OK   ] CT-S04-N: S04: el mismo enlace por segunda vez: 410 -> 410 TOKEN_VENCIDO
+[OK   ] CT-S05-P: S05: correo existente o no: siempre 202 (no revela cuentas) -> inexistente=202, existente(ya verificado)=202
+[OK   ] CT-S05-N: S05: correo mal formado: 400 -> 400
+[OK   ] CT-S06-P: S06: catalogo por categoria: 200 solo premium -> 200 3 productos
+[OK   ] CT-S06-N: S06: categoria invalida: 400 -> 400
+[OK   ] CT-S07-P: S07: administrador ve stock y retirados: 200 -> 200 12 productos
+[OK   ] CT-S07-N: S07: cajero_virtual: 403 -> 403
+[OK   ] CT-S08-P: S08: dueno crea producto: 201 -> 201 prod_013
+[OK   ] CT-S08-N: S08: nombre repetido 409 y precio negativo 400 -> 409, 400
+[OK   ] CT-S09-P: S09: modificar precio: 200 -> 200 precio=10990
+[OK   ] CT-S09-N: S09: producto inexistente: 404 -> 404
+[OK   ] CT-S11-P: S11: stock 0 deja el producto no disponible -> 200 {'id': 'prod_013', 'stock': 0, 'disponible': False}
+[OK   ] CT-S11-N: S11: stock negativo: 400 -> 400
+[OK   ] CT-S10-P: S10: retirar producto: 204 y desaparece del catalogo publico -> 204, en catalogo=False
+[OK   ] CT-S10-N: S10: producto inexistente: 404 -> 404
+[OK   ] CT-S12-P: S12: pedido valido: 201 pendiente_pago; misma Idempotency-Key devuelve el mismo pedido -> 201 ped_0007; repetido -> ped_0007
+[OK   ] CT-S12-N: S12: fuera de cobertura 422 y cantidad invalida 400 -> 422 FUERA_DE_COBERTURA, 400
+[OK   ] CT-S13-P: S13: mis pedidos: 200 y contiene el pedido -> 200 1 pedidos
+[OK   ] CT-S13-N: S13: filtro de estado invalido: 400 -> 400
+[OK   ] CT-S14-P: S14: detalle del pedido propio: 200 -> 200
+[OK   ] CT-S14-N: S14: pedido inexistente: 404 -> 404
+[OK   ] CT-S15-P: S15: anular pedido pendiente: 200 anulado y el stock se libera -> 200; stock prod_004 inicial=30, reservado=28, liberado=30
+[OK   ] CT-S15-N: S15: motivo corto 400; anular dos veces 409 -> 400, 409 TRANSICION_INVALIDA
+[OK   ] CT-S16-P: S16: cajero lista pedidos pagados: 200 con el pedido -> 200 3
+[OK   ] CT-S16-N: S16: fecha invalida: 400 -> 400
+[OK   ] CT-S18-P: S18: la orden llega a la cola de despacho por el broker -> orden OD-000004
+[OK   ] CT-S18-N: S18: filtro invalido 400 -> 400
+[OK   ] CT-S19-P: S19: imprimir orden: HTML con el pedido y queda impresa -> 200 html=432 bytes, impresa=True
+[OK   ] CT-S19-N: S19: orden inexistente: 404 -> 404
+[OK   ] CT-S17-P: S17: pagado -> en_preparacion -> en_despacho -> entregado; el administrador anula con motivo -> [200, 200, 200]; anulacion=200
+[OK   ] CT-S17-N: S17: retroceder el estado: 409 TRANSICION_INVALIDA -> 409 TRANSICION_INVALIDA
+[OK   ] CT-S20-P: S20: iniciar pago: 201 con urlPago de la pasarela de prueba -> 201 estado=pendiente
+[OK   ] CT-S20-N: S20: medio invalido 400; pedido ya pagado 409 -> 400, 409 PEDIDO_NO_PAGABLE
+[OK   ] CT-S22-P: S22: cajero consulta ventas: 200 con la venta del pedido -> 200 5 ventas
+[OK   ] CT-S22-N: S22: fecha invalida 400 -> 400
+[OK   ] CT-S23-P: S23: cliente obtiene su boleta: 200 con numero B- -> 200 B-000004 total=19480 iva=3110
+[OK   ] CT-S23-N: S23: pedido no pagado 409; encargado_despachos 403 -> 409 PEDIDO_NO_PAGADO, 403
+[OK   ] CT-S34-P: S34: reporte de ventas del dueno: 200 con totales y maximo 10 productos -> 200 ventas=5 total=51440
+[OK   ] CT-S34-N: S34: rango de mas de 92 dias: 400 -> 400 RANGO_INVALIDO
+[OK   ] CT-S24-P: S24: perfil propio: 200 con RUN y direccion -> 200
+[OK   ] CT-S24-N: S24: un administrador no tiene perfil de cliente: 403 -> 403
+[OK   ] CT-S25-P: S25: cambiar telefono: 200 -> 200
+[OK   ] CT-S25-N: S25: telefono invalido: 400 -> 400
+[OK   ] CT-S26-P: S26: administrador crea cliente: 201 -> 201 cli_0012
+[OK   ] CT-S26-N: S26: RUN repetido 409; cajero 403 -> 409, 403
+[OK   ] CT-S27-P: S27: buscar cliente por nombre: 200 -> 200 1 resultados
+[OK   ] CT-S27-N: S27: limit fuera de rango: 400 -> 400
+[OK   ] CT-S28-P: S28: modificar cliente: 200 -> 200
+[OK   ] CT-S28-N: S28: cliente inexistente: 404 -> 404
+[OK   ] CT-S29-P: S29: baja de cliente: 204 -> 204
+[OK   ] CT-S29-N: S29: cliente inexistente: 404 -> 404
+[OK   ] CT-S30-P: S30: crear usuario de personal: 201 pendiente y llega el correo de activacion -> 201 usr_0006 rol=cajero_virtual estado=pendiente_verificacion
+[OK   ] CT-S30-N: S30: correo repetido 409; rol cliente 400 -> 409, 400
+[OK   ] CT-S31-P: S31: listar por rol: 200 con el usuario -> 200 2
+[OK   ] CT-S31-N: S31: rol invalido: 400 -> 400
+[OK   ] CT-S32-P: S32: cambiar rol: 200 -> 200 rol=encargado_despachos
+[OK   ] CT-S32-N: S32: usuario inexistente: 404 -> 404
+[OK   ] CT-S33-P: S33: baja de usuario: 204 -> 204
+[OK   ] CT-S33-N: S33: usuario inexistente: 404 -> 404
+[OK   ] CT-S35-P: S35: mensaje de contacto: 201 con id msg_ -> 201 msg_0001
+[OK   ] CT-S35-N: S35: motivo fuera de la lista: 400 -> 400
+[OK   ] FL-01: Compra completa: pedido -> pago por la pasarela de prueba -> pagado -> venta y boleta -> correo con boleta -> orden de despacho -> stock descontado -> estado pagado=True, correo de boleta=True, orden=OD-000006, stock prod_007 200 -> 198
+[OK   ] FL-02: Consulta de pedido: el dueno recibe 200 y otra cuenta 404 identico al inexistente (misma regla C1 en S14) -> dueno=200, otra cuenta=404 NO_ENCONTRADO, inexistente=404
+[OK   ] FL-03: Stock insuficiente: pedir 2 con stock 1 da 409 STOCK_INSUFICIENTE; el ultimo se reserva una sola vez -> 409 SIN_STOCK, 201, 409 SIN_STOCK
+[OK   ] FL-04: Pedido sin pago vencido (vigencia de prueba de 4 s): pasa a anulado, libera el stock y ya no se puede pagar -> anulado=True, stock reservado=49 -> liberado=50, pago=409 PEDIDO_NO_PAGABLE
+[OK   ] FL-05: Servidor de correo de prueba detenido al pagar: la venta existe, el pedido queda pagado y la boleta queda pendiente de reintento -> venta=True, correoEnviado=False, intentos=0, pedido=pagado
+== negocio: 73/73 OK
+
+===== Suite graphql =====
+[OK   ] T-GQL-01: Agregacion autorizada: pedido con el producto vigente en cada item; mismo requestId en los registros de los tres sistemas -> 200, 2 items con producto; registros con el requestId en ['api-gateway.log', 'auth-service.log', 'graphql-gateway.log', 'inventory-service.log', 'orders-service.log']
+[OK   ] T-GQL-02: Una sola llamada a inventory (GET /products?ids=) para los 2 items -> llamadas a inventory con el requestId = 1
+[OK   ] T-GQL-03: Inventory detenido: pedido con producto null y SUBSISTEMA_NO_DISPONIBLE con path; menos de 15 s -> 200, errores=['SUBSISTEMA_NO_DISPONIBLE', 'SUBSISTEMA_NO_DISPONIBLE'], path=['resumenPedido', 'items', 0, 'producto'], 0.0 s
+[OK   ] T-GQL-04: Orders detenido: resumenPedido null, SUBSISTEMA_NO_DISPONIBLE y ninguna llamada a inventory -> 200, errores=['SUBSISTEMA_NO_DISPONIBLE'], llamadas a inventory=0
+[OK   ] T-GQL-05: Pedido de otra cuenta e inexistente: NO_ENCONTRADO identico, sin datos de A ni llamada a inventory -> ajeno=['NO_ENCONTRADO'], inexistente=['NO_ENCONTRADO']
+[OK   ] T-GQL-06: clienteNombre con cliente: CAMPO_NO_AUTORIZADO sin llamadas a sistemas; con encargado_despachos si llega -> cliente=['CAMPO_NO_AUTORIZADO'], despachos nombre recibido=True
+[OK   ] T-GQL-07: resumenPedido con dueno y miCuenta con cajero_virtual: OPERACION_NO_AUTORIZADA -> ['OPERACION_NO_AUTORIZADA'], ['OPERACION_NO_AUTORIZADA']
+[OK   ] T-GQL-08: Consulta mas profunda que el limite (configurado en 2 para la prueba): LIMITE_PROFUNDIDAD sin llamar a sistemas -> 400 ['LIMITE_PROFUNDIDAD']; limite real de produccion = 5 (el schema no admite más de 5 niveles)
+[OK   ] T-GQL-09: Tres alias de resumenPedido completo superan el costo maximo: LIMITE_COSTO sin llamar a sistemas -> 400 ['LIMITE_COSTO']
+[OK   ] T-GQL-10: limitePedidos: 500 fuera de rango: CONSULTA_INVALIDA -> 400 ['CONSULTA_INVALIDA']
+[OK   ] T-GQL-11: Mutation e introspeccion: CONSULTA_INVALIDA -> ['CONSULTA_INVALIDA'], ['CONSULTA_INVALIDA']
+[OK   ] T-GQL-12: Sin Authorization: 401 y la peticion no llega al GraphQL Gateway -> 401, registros de graphql-gateway con ese requestId=0
+[OK   ] T-GQL-13: Acceso directo al GraphQL Gateway sin secreto y con el de otro destino: 401 -> sin secreto=401, secreto de otro destino=401. La parte "conexion rechazada desde el host" NO se pudo verificar: en modo nativo todos los puertos escuchan en loopback del mismo equipo.
+[OK   ] T-GQL-14: Subsistemas desde el navegador: el API Gateway no tiene ruta hacia orders-service, inventory-service ni clients-service ni hacia /internal (404) -> rutas por nombre de servicio=[404, 404, 404], rutas /internal=[404, 404]. La parte "puerto no publicado" NO se pudo verificar en modo nativo (puertos en loopback).
+[OK   ] T-GQL-16: Orders sigue decidiendo: par graphql-to-orders con la identidad de otra cuenta recibe 404 -> 404 NO_ENCONTRADO
+[OK   ] T-GQL-17: GraphQL solo lee: POST /orders y PATCH de estado con el par graphql-to-orders: 403 -> POST=403, PATCH=403
+== graphql: 16/16 OK
+
+===== Suite e2e_frontend =====
+[OK   ] E2E-01: Inicio muestra combos y destacados desde S06 -> 4 combos, 3 destacados
+[OK   ] E2E-02: Menu filtra por categoria con datos del servidor -> todas=8, premium=3
+[OK   ] E2E-03: Registro de cliente (S03) deja la cuenta pendiente y envia correo -> mensaje de confirmacion visible
+[OK   ] E2E-04: Login con correo sin confirmar se rechaza (403) -> Confirma tu correo para activar la cuenta. (código de soporte: req_c3dd2becb78d)
+[OK   ] E2E-05: Confirmar correo con el enlace de un solo uso (S04) -> cuenta activa
+[OK   ] E2E-06: El enlace de confirmacion no se puede reutilizar (410) -> 410 TOKEN_VENCIDO
+[OK   ] E2E-07: Login (S01): el token queda solo en sessionStorage, no en localStorage -> token en sessionStorage; localStorage solo tiene el carrito
+[OK   ] E2E-08: Carrito precarga la direccion del perfil (S24) y no cobra despacho -> calle=Calle Ficticia 100, total=$10.980
+[OK   ] E2E-09: Confirmar pedido (S12) + iniciar pago (S20) redirige a la plataforma de pago -> https://127.0.0.1:9201
+[OK   ] E2E-10: Retorno de pago: el estado "pagado" viene del servidor (S14) tras el aviso firmado -> Pago confirmado. Tu pedido está en cola de preparación.
+[OK   ] T-GQL-15: P11 usa una sola llamada POST /api/v1/graphql y ninguna a /orders/{id} ni /products -> graphql=1, otras=0
+[OK   ] E2E-12: Boleta digital del pedido pagado (S23) -> Boleta B-000009 · 2026-11-28T01:49:06Z Napolitana × 1 — $8.990 Bebida 500ml × 1 — $1.990 Total $10.980 (IVA incluido $1.
+[OK   ] E2E-13: Mi cuenta (miCuenta GraphQL + S24) muestra perfil y ultimos pedidos -> ped_0018 · pagado · $10.980
+[OK   ] E2E-14: Formulario de contacto guarda el mensaje (S35) -> confirmacion visible
+[OK   ] E2E-15: Anular un pedido pendiente propio (S15) -> estado Anulado visible
+[OK   ] E2E-16: Panel del encargado de despachos muestra solo sus secciones -> ['Pedidos y ventas', 'Despacho']
+[OK   ] E2E-17: Cola de despacho (S18) muestra ordenes pagadas -> 4 ordenes en cola
+[OK   ] E2E-18: Imprimir orden (S19) abre el documento HTML con numero de orden -> Orden OD-000006  Pedido ped_0011 - pagado 2026-11-28T01:48:28Z  Cliente: Cliente nb 105709 - Tel. +5
+[OK   ] E2E-19: Panel del dueno: productos y reporte -> ['Productos', 'Reporte de ventas']
+[OK   ] E2E-20: Reporte de ventas (S34) con total y productos mas vendidos -> Total recaudado: $104.360 · Ventas: 9  El total no descuenta reembolsos pendientes.  Por día Fecha	Ventas	Total 2026-11-
+[OK   ] E2E-21: Panel del administrador muestra las seis secciones -> ['Productos', 'Pedidos y ventas', 'Despacho', 'Clientes', 'Usuarios', 'Reporte de ventas']
+[OK   ] E2E-22: Usuarios del personal (S31) sin contrasenas ni hashes -> 6 usuarios
+[OK   ] E2E-M1: Telefono 390 px: index.html sin desplazamiento horizontal y con menu plegable -> scrollWidth=398, innerWidth=398, menu plegable=True
+[OK   ] E2E-M2: Telefono 390 px: menu.html sin desplazamiento horizontal y con menu plegable -> scrollWidth=390, innerWidth=390, menu plegable=True
+[OK   ] E2E-M3: Telefono 390 px: registro.html sin desplazamiento horizontal y con menu plegable -> scrollWidth=390, innerWidth=390, menu plegable=True
+[OK   ] E2E-M4: Telefono 390 px: contacto.html sin desplazamiento horizontal y con menu plegable -> scrollWidth=390, innerWidth=390, menu plegable=True
+[OK   ] E2E-M5: Telefono 390 px: sucursales.html sin desplazamiento horizontal y con menu plegable -> scrollWidth=390, innerWidth=390, menu plegable=True
+== e2e_frontend: 27/27 OK
+
+===== Suite gateway =====
+[OK   ] GW-RL-CATALOGO: Catalogo publico: 120 por minuto por IP; la peticion 121 recibe 429 -> 200=120, 429=10, primer 429 en la peticion 121
+[OK   ] GW-RL-RETRY: La respuesta 429 trae Retry-After y el formato de error con requestId -> 429 Retry-After=59 codigo=DEMASIADAS_SOLICITUDES
+[OK   ] GW-RL-SENSIBLE: Rutas sensibles (login, registro): 10 por minuto por IP; desde la 11 hay 429 -> [401, 401, 401, 401, 401, 401, 401, 401, 401, 429, 429, 429, 429]
+[OK   ] GW-RL-WEBHOOK: Aviso de pago: 60 por minuto; los no firmados dan 401 y desde el 61 hay 429 -> 401=60, 429=6
+[OK   ] GW-RL-USUARIO: Rutas autenticadas: 120 por minuto por cuenta; luego 429 -> 200=120, 429=10
+[OK   ] GW-BODY: Cuerpo de mas de 64 KB en login: 413 -> 413 CUERPO_DEMASIADO_GRANDE
+[OK   ] GW-RUTAS: Ruta inexistente 404, metodo no permitido 404/405 y JSON invalido 400, todos con formato de error -> 404, 405, 400
+[OK   ] GW-CORS: CORS: solo el origen del frontend; un origen ajeno no recibe Access-Control-Allow-Origin -> frontend=http://127.0.0.1:8080, ajeno=None/None
+[OK   ] GW-CABECERAS: Cabeceras de seguridad en las respuestas del API (incluida Content-Security-Policy) -> {'x-content-type-options': 'nosniff', 'cache-control': 'no-store', 'strict-transport-security': 'max-age=31536000', 'x-frame-options': 'DENY', 'referrer-policy': 'no-referrer', 'content-security-polic
+[OK   ] GW-CSP: El frontend envia Content-Security-Policy: conexiones solo al API Gateway, sin plugins, sin base ajena, sin ser incrustado y formularios solo al propio sitio -> default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://images.uns
+[OK   ] GW-TLS: El gateway solo atiende por TLS 1.2+ y el certificado se verifica con la CA del proyecto -> HTTP plano -> b''; version=TLSv1.3
+[OK   ] GW-HEALTH: Las 11 piezas responden /health 200 por TLS -> {'auth': 200, 'clients': 200, 'inventory': 200, 'orders': 200, 'payments': 200, 'dispatch': 200, 'notifications': 200, 'graphql': 200, 'pasarela': 200, 'correo': 200, 'gateway': 200}
+[OK   ] GW-LOG: Los registros son JSON de una linea con requestId y sin cuerpos ni cabeceras -> 5420 lineas revisadas
+== gateway: 13/13 OK
+
+===== Suite demo =====
+demo escrita: 268 lineas
+
+===== Suite contenedores =====
+===== Login del cliente -> 200 (requestId demo-login-4775) =====
+api-gateway        evento=enrutado ruta=R01 destino=auth rutaInterna=/auth/login secreto=services/gateway-to-auth respuesta=200
+api-gateway        evento=acceso verbo=POST ruta=/api/v1/auth/login estado=200 ms=194 cuentaId=None
+auth-service       evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-to-auth
+auth-service       evento=login_ok cuentaId=cta_0001
+auth-service       evento=acceso verbo=POST ruta=/auth/login estado=200 ms=190 cuentaId=None
+
+===== Crear pedido -> 201 (requestId demo-pedido-4775) =====
+api-gateway        evento=pide_validacion_auth destino=auth-service /internal/introspect
+api-gateway        evento=auth_responde tokenValido=True cuentaId=cta_0001 rol=cliente
+api-gateway        evento=enrutado ruta=R12 destino=orders rutaInterna=/orders secreto=services/gateway-to-orders respuesta=201
+api-gateway        evento=acceso verbo=POST ruta=/api/v1/orders estado=201 ms=33 cuentaId=cta_0001
+auth-service       evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-introspect
+auth-service       evento=db_consulta base=auth_db coleccion=sesiones encontrada=True
+auth-service       evento=token_validado pidio=api-gateway valido=True cuentaId=cta_0001 rol=cliente
+auth-service       evento=acceso verbo=POST ruta=/internal/introspect estado=200 ms=3 cuentaId=None
+clients-service    evento=secreto_aceptado llamador=orders-service secreto=services/orders-to-clients
+clients-service    evento=acceso verbo=GET ruta=/internal/clients/by-account/cta_0001 estado=200 ms=2 cuentaId=None
+inventory-service  evento=secreto_aceptado llamador=orders-service secreto=services/orders-to-inventory
+inventory-service  evento=db_actualizacion base=inventory_db coleccion=productos cambio=descuenta stock pedidoId=ped_0021 productos=1
+inventory-service  evento=acceso verbo=POST ruta=/internal/stock/reservations estado=201 ms=5 cuentaId=None
+orders-service     evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-to-orders
+orders-service     evento=db_insercion base=orders_db coleccion=pedidos pedidoId=ped_0021
+orders-service     evento=pedido_creado cuentaId=cta_0001 pedidoId=ped_0021 total=7990
+orders-service     evento=acceso verbo=POST ruta=/orders estado=201 ms=23 cuentaId=cta_0001
+
+===== Consultar pedido -> 200 (requestId demo-consulta-4775) =====
+api-gateway        evento=pide_validacion_auth destino=auth-service /internal/introspect
+api-gateway        evento=auth_responde tokenValido=True cuentaId=cta_0001 rol=cliente
+api-gateway        evento=enrutado ruta=R14 destino=orders rutaInterna=/orders/ped_0021 secreto=services/gateway-to-orders respuesta=200
+api-gateway        evento=acceso verbo=GET ruta=/api/v1/orders/ped_0021 estado=200 ms=11 cuentaId=cta_0001
+auth-service       evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-introspect
+auth-service       evento=db_consulta base=auth_db coleccion=sesiones encontrada=True
+auth-service       evento=token_validado pidio=api-gateway valido=True cuentaId=cta_0001 rol=cliente
+auth-service       evento=acceso verbo=POST ruta=/internal/introspect estado=200 ms=3 cuentaId=None
+orders-service     evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-to-orders
+orders-service     evento=db_consulta base=orders_db coleccion=pedidos pedidoId=ped_0021
+orders-service     evento=acceso verbo=GET ruta=/orders/ped_0021 estado=200 ms=1 cuentaId=cta_0001
+
+===== Cliente pide reporte de ventas -> 403 (requestId demo-sinpermiso-4775) =====
+api-gateway        evento=pide_validacion_auth destino=auth-service /internal/introspect
+api-gateway        evento=auth_responde tokenValido=True cuentaId=cta_0001 rol=cliente
+api-gateway        evento=acceso_denegado cuentaId=cta_0001 ruta=R34 rolesPermitidos=administrador,dueno
+api-gateway        evento=acceso verbo=GET ruta=/api/v1/admin/reports/sales estado=403 ms=7 cuentaId=None
+auth-service       evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-introspect
+auth-service       evento=db_consulta base=auth_db coleccion=sesiones encontrada=True
+auth-service       evento=token_validado pidio=api-gateway valido=True cuentaId=cta_0001 rol=cliente
+auth-service       evento=acceso verbo=POST ruta=/internal/introspect estado=200 ms=3 cuentaId=None
+
+===== Token inventado -> 401 (requestId demo-tokenfalso-4775) =====
+api-gateway        evento=pide_validacion_auth destino=auth-service /internal/introspect
+api-gateway        evento=auth_responde tokenValido=False
+api-gateway        evento=acceso verbo=GET ruta=/api/v1/orders estado=401 ms=7 cuentaId=None
+auth-service       evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-introspect
+auth-service       evento=db_consulta base=auth_db coleccion=sesiones encontrada=False
+auth-service       evento=token_validado pidio=api-gateway valido=False
+auth-service       evento=acceso verbo=POST ruta=/internal/introspect estado=200 ms=2 cuentaId=None
+
+===== Llamada directa a orders-service sin secreto -> 401 (requestId demo-directo-4775) =====
+orders-service     evento=secreto_rechazado motivo=no trae X-Gateway-Secret
+orders-service     evento=acceso verbo=GET ruta=/orders/ped_0021 estado=401 ms=1 cuentaId=None
+
+===== Llamada directa a orders-service con secreto de otro sistema -> 401 (requestId demo-secretomalo-4775) =====
+orders-service     evento=secreto_rechazado motivo=X-Gateway-Secret no coincide con Vault
+orders-service     evento=acceso verbo=GET ruta=/orders/ped_0021 estado=401 ms=1 cuentaId=None
+
+guardado en tests/evidencia/demo-contenedores.txt
+
+===== Suite retencion =====
+[OK   ] RET-00: Datos de partida creados por el sistema: pedido pagado con venta y orden de despacho, pedido anulado sin pago con un pago pendiente, pedido entregado y pedido pagado y anulado -> anular=200 entrega=[200, 200, 200] anular_pagado=200
+[OK   ] RET-00b: Dos clientes dados de baja (S29) guardan la fecha de baja en clients y en auth -> bajas=[204, 204]
+[OK   ] RET-01: dispatch-service: la orden y el mensaje con mas de 90 dias se eliminan; los de menos de 90 dias se conservan -> a(100 d): orden=0 mensajes=0; c(120 d): orden=0; e(10 d): orden=1 mensajes=1
+[OK   ] RET-02: notifications-service: el mensaje de contacto de hace 13 meses se elimina y el reciente se conserva -> viejo=0 reciente=1
+[OK   ] RET-03: payments-service: los avisos de pago de hace 13 meses y el pago antiguo sin venta se eliminan; el reciente se conserva -> avisos antiguos=0, pago antiguo sin venta=0, avisos recientes=1, pago reciente=1
+[OK   ] RET-04: payments-service: el pago antiguo con venta y la venta con su boleta se conservan (6 anios) -> pago con venta=1 venta=1
+[OK   ] RET-05: inventory-service: los movimientos de stock de hace 13 meses se eliminan y los recientes se conservan -> antiguos=0 recientes=1
+[OK   ] RET-06: orders-service: el pedido anulado sin pago de hace 13 meses se elimina -> pedido anulado sin pago: 0 documento(s)
+[OK   ] RET-07: orders-service: el pedido que fue pagado y despues anulado se conserva aunque sea antiguo -> anulado
+[OK   ] RET-08: orders-service: a los 12 meses de la entrega se borran calle, referencia y telefono, y se conservan comuna, lineas y total -> calle='' telefono=None comuna='Maipú' total=7990
+[OK   ] RET-09: orders-service: el pedido entregado hace pocos dias conserva calle y telefono -> calle='Calle Ficticia 949930'
+[OK   ] RET-10: clients-service: el cliente dado de baja hace 25 meses queda anonimizado; el de hace 100 dias y el activo conservan sus datos -> baja 25 m: nombre='[eliminado]' run='ANON-cli_0021'; baja 100 d: nombre='Cliente retr 313231'; activo: nombre='Cliente reta 767105'
+[OK   ] RET-11: auth-service: la cuenta del cliente dado de baja hace 25 meses se anonimiza (correo, nombre y hash) y ya no permite iniciar sesion; la de hace 100 dias no cambia -> correo=eliminado-cta_0021@anonimo.invalid hash=None login con el correo anterior=401
+[OK   ] RET-12: El listado de clientes responde con clientes anonimizados y los eventos de retencion del registro no contienen datos personales -> listado=200 eventos de retencion=7 datos personales en ellos=[]
+== retencion: 14/14 OK
+api-gateway reiniciado: OK
+
+===== Carga C1-C9 =====
+[OK   ] C1-10u: Catalogo (S06), 10 usuarios simultaneos, 1 consulta por segundo cada uno | objetivo: p95 <= 300 ms hasta 50 por segundo; con 100 solo se informa; errores < 1 % -> {"peticiones": 130, "segundos": 16.2, "rps": 8.0, "p50_ms": 21.1, "p95_ms": 124.1, "p99_ms": 126.3, "errores_5xx": 0, "porcentaje_errores": 0.0, "estados": {"200": 130}, "recursos": {"dispatch": {"cpu
+[OK   ] C1-50u: Catalogo (S06), 50 usuarios simultaneos, 1 consulta por segundo cada uno | objetivo: p95 <= 300 ms hasta 50 por segundo; con 100 solo se informa; errores < 1 % -> {"peticiones": 650, "segundos": 16.2, "rps": 40.2, "p50_ms": 15.4, "p95_ms": 105.3, "p99_ms": 169.0, "errores_5xx": 0, "porcentaje_errores": 0.0, "estados": {"200": 650}, "recursos": {"dispatch": {"cp
+[OK   ] C1-100u: Catalogo (S06), 100 usuarios simultaneos, 1 consulta por segundo cada uno | objetivo: p95 <= 300 ms hasta 50 por segundo; con 100 solo se informa; errores < 1 % -> {"peticiones": 1276, "segundos": 16.2, "rps": 78.9, "p50_ms": 18.0, "p95_ms": 299.2, "p99_ms": 422.6, "errores_5xx": 0, "porcentaje_errores": 0.0, "estados": {"200": 1276}, "recursos": {"dispatch": {"
+[OK   ] C2: Crear pedido (S12), 2 por segundo y rafaga de 10 | objetivo: p95 <= 800 ms; errores < 1 % -> {"peticiones": 60, "segundos": 30.2, "rps": 2.0, "p50_ms": 31.2, "p95_ms": 198.5, "p99_ms": 205.2, "errores_5xx": 0, "porcentaje_errores": 0.0, "estados": {"201": 60}, "rafaga_10": {"peticiones": 10, 
+[OK   ] C3: Sin sobreventa: 30 pedidos simultaneos, stock 10 | objetivo: 10 creados, 20 con 409, stock final 0 -> {"peticiones": 30, "segundos": 0.3, "rps": 105.5, "p50_ms": 204.7, "p95_ms": 257.5, "p99_ms": 258.1, "errores_5xx": 0, "porcentaje_errores": 0.0, "estados": {"201": 10, "409": 20}, "creados": 10, "rec
+[OK   ] C4: Aviso de pago (S21), 5 por segundo con 20 % repetidos | objetivo: p95 <= 500 ms; una venta por eventoId -> {"peticiones": 92, "segundos": 15.3, "rps": 6.0, "p50_ms": 12.6, "p95_ms": 358.7, "p99_ms": 547.9, "errores_5xx": 0, "porcentaje_errores": 0.0, "estados": {"200": 92}, "avisos_unicos": 75, "pagos_apro
+[OK   ] C5: Reporte de ventas (S34), 92 dias, 13800 ventas semilla 42, 5 consultas simultaneas | objetivo: p95 <= 1500 ms; errores < 1 % -> {"peticiones": 2037, "segundos": 15.1, "rps": 134.9, "p50_ms": 30.4, "p95_ms": 41.9, "p99_ms": 58.4, "errores_5xx": 0, "porcentaje_errores": 0.0, "estados": {"200": 2037}, "ventas_sembradas": 13800, "
+[OK   ] C6: Reporte de ventas (S34), 92 dias, 138000 ventas semilla 42, 5 consultas simultaneas | objetivo: p95 <= 5000 ms; errores < 1 % -> {"peticiones": 2019, "segundos": 15.1, "rps": 133.6, "p50_ms": 30.9, "p95_ms": 41.3, "p99_ms": 56.6, "errores_5xx": 0, "porcentaje_errores": 0.0, "estados": {"200": 2019}, "ventas_sembradas": 138000, 
+[OK   ] C7: Detalle por GraphQL (R36), 10 por segundo, pedido de 2 items | objetivo: p95 <= 600 ms; una llamada a inventory por consulta -> {"peticiones": 150, "segundos": 16.3, "rps": 9.2, "p50_ms": 20.5, "p95_ms": 22.0, "p99_ms": 26.9, "errores_5xx": 0, "porcentaje_errores": 0.0, "estados": {"200": 150}, "llamadas_inventory_por_consulta
+[OK   ] C8: Comparacion REST (S14 + S06) y GraphQL, 100 repeticiones secuenciales | objetivo: se informa la diferencia; sin objetivo -> {"rest_2_llamadas_p95_ms": 23.4, "rest_p50_ms": 21.0, "graphql_1_llamada_p95_ms": 19.4, "graphql_p50_ms": 17.8, "diferencia_p95_ms": -4.0, "llamadas_del_navegador_rest": 2, "llamadas_del_navegador_gra
+[OK   ] C9: Despacho (I14): rafaga de 200 ordenes en 10 s | objetivo: 200 en orden, sin perdida ni duplicados, en menos de 30 s -> {"enviadas": 200, "recibidas": 200, "en_orden_de_llegada": true, "segundos_envio": 12.5, "segundos_hasta_ultima": 12.5}
+== carga: 11/11 OK
+
+===== Fallos F1-F4, F6, F7 =====
+[OK   ] F1: Inventory detenido durante la creacion de pedidos: 503 controlado, sin pedidos a medias, vuelve a 201 -> {"detenido_en_s": 5.8, "reiniciado_en_s": 21.0, "respuestas_durante_la_caida": [[503, "INVENTARIO_NO_DISPONIBLE"]], "pedidos_sin_reserva": 0, "segundos_hasta_el_primer_201": 0.0}
+[OK   ] F2: Broker detenido durante un pago: pedido pagado con despachoPublicado en falso; al reiniciar la orden llega una sola vez -> {"estado_con_broker_caido": "pagado", "despachoPublicado_con_broker_caido": false, "segundos_tras_reiniciar_hasta_dispatch": 0.0, "ordenes_en_dispatch": 1, "despachoPublicado_final": true, "objetivo_d
+[OK   ] F3: Dispatch reiniciado con 21 mensajes pendientes (uno repetido): reconecta, consume y no duplica ordenes -> {"ordenes_antes_del_reinicio": 0, "ordenes_despues": 20, "duplicadas": 0, "segundos_hasta_consumir": 0.0}
+[OK   ] F4: Orders sin responder mas de 5 s durante el aviso: el aviso se registra, el pago queda aprobado sin confirmar y el pedido pasa a pagado al normalizarse -> {"respuesta_del_aviso": 200, "pago_durante_la_demora": "aprobado", "confirmadoEnPedidos_durante_la_demora": false, "segundos_hasta_pagado_tras_reanudar_orders": 0.0}
+[OK   ] F6: Auth detenido: el catalogo y el aviso de pago siguen; las rutas con token responden 503 -> {"catalogo": 200, "aviso_de_pago": 200, "ruta_con_token": 503, "codigo": "AUTENTICACION_NO_DISPONIBLE", "pedido_pagado_despues": true}
+[OK   ] F7: Pasarela sin respuesta: S20 502/503 sin guardar pago. Correo sin respuesta: boleta con correoEnviado en falso y reintento -> {"S20_con_pasarela_caida": 503, "codigo": "PASARELA_NO_DISPONIBLE", "pagos_guardados": 0, "correoEnviado_con_correo_caido": false, "segundos_hasta_reintento_exitoso": 0.0, "intervalo_de_reintento_de_l
+== fallos_F1_F2_F3_F4_F6_F7: 6/6 OK
+
+===== Fallo F5 (detiene Vault) =====
+[OK   ] F5: Vault detenido: el gateway sigue con el secreto en memoria durante la ventana (25 s en la prueba, 15 min en produccion) y luego responde 503 -> {"antes_de_la_ventana": [200, 200], "dentro_de_la_ventana": [200], "despues_de_la_ventana": 503, "codigo": "SERVICIO_NO_DISPONIBLE", "catalogo_publico_despues": 503, "ventana_prueba_s": 25, "ventana_p
+== fallos_F5: 1/1 OK
+
+===== Resumen =====
+carga          11/11
+e2e_frontend   27/27
+fallos_F1_F2_F3_F4_F6_F7 6/6
+fallos_F5      1/1
+gateway        13/13
+graphql        16/16
+negocio        73/73
+retencion      14/14
+seguridad      32/32
+TOTAL 193/193

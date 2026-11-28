@@ -1,7 +1,7 @@
 {
  "suite": "e2e_frontend",
- "ejecutado": "2026-11-08T21:58:57Z",
- "segundos": 20.6,
+ "ejecutado": "2026-11-28T01:49:19Z",
+ "segundos": 22.6,
  "total": 27,
  "ok": 27,
  "casos": [
@@ -27,7 +27,7 @@
    "id": "E2E-04",
    "descripcion": "Login con correo sin confirmar se rechaza (403)",
    "estado": "OK",
-   "observado": "Confirma tu correo para activar la cuenta. (código de soporte: req_3633c0680ae5)"
+   "observado": "Confirma tu correo para activar la cuenta. (código de soporte: req_c3dd2becb78d)"
   },
   {
    "id": "E2E-05",
@@ -75,7 +75,7 @@
    "id": "E2E-12",
    "descripcion": "Boleta digital del pedido pagado (S23)",
    "estado": "OK",
-   "observado": "Boleta B-000009 · 2026-11-08T21:58:44Z Napolitana × 1 — $8.990 Bebida 500ml × 1 — $1.990 Total $10.980 (IVA incluido $1."
+   "observado": "Boleta B-000009 · 2026-11-28T01:49:06Z Napolitana × 1 — $8.990 Bebida 500ml × 1 — $1.990 Total $10.980 (IVA incluido $1."
   },
   {
    "id": "E2E-13",
@@ -105,13 +105,13 @@
    "id": "E2E-17",
    "descripcion": "Cola de despacho (S18) muestra ordenes pagadas",
    "estado": "OK",
-   "observado": "5 ordenes en cola"
+   "observado": "4 ordenes en cola"
   },
   {
    "id": "E2E-18",
    "descripcion": "Imprimir orden (S19) abre el documento HTML con numero de orden",
    "estado": "OK",
-   "observado": "Orden OD-000005  Pedido ped_0009 - pagado 2026-11-08T21:58:11Z  Cliente: Cliente na 800931 - Tel. +5"
+   "observado": "Orden OD-000006  Pedido ped_0011 - pagado 2026-11-28T01:48:28Z  Cliente: Cliente nb 105709 - Tel. +5"
   },
   {
    "id": "E2E-19",

@@ -1,5 +1,5 @@
 {
- "ejecutado": "2026-11-08T22:04:53Z",
+ "ejecutado": "2026-11-28T01:55:18Z",
  "codigos_de_salida": {
   "seguridad": 0,
   "negocio": 0,
@@ -7,6 +7,7 @@
   "e2e_frontend": 0,
   "gateway": 0,
   "demo": 0,
+  "contenedores": 0,
   "retencion": 0,
   "carga": 0,
   "fallos": 0,

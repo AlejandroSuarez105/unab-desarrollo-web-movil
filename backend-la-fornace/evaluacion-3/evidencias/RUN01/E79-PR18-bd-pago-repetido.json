@@ -1,0 +1,46 @@
+{
+ "payments_db.pagos": {
+  "id": "pag_0004",
+  "monto": 16980,
+  "estado": "aprobado"
+ },
+ "payments_db.eventos (avisos recibidos)": [
+  {
+   "eventoId": "evt_487a56de1afb",
+   "estado": "aprobado",
+   "monto": 16980,
+   "recibidoEn": "2026-11-28T01:17:34Z"
+  },
+  {
+   "eventoId": "evt_8df612339dfc",
+   "estado": "aprobado",
+   "monto": 16980,
+   "recibidoEn": "2026-11-28T01:17:34Z"
+  }
+ ],
+ "payments_db.ventas (cantidad)": 1,
+ "orders_db.pedidos": {
+  "id": "ped_0006",
+  "cuentaId": "cta_0001",
+  "estado": "pagado",
+  "items": [
+   {
+    "productoId": "prod_001",
+    "cantidad": 1
+   },
+   {
+    "productoId": "prod_002",
+    "cantidad": 1
+   }
+  ],
+  "total": 16980
+ },
+ "stock antes": {
+  "prod_001": 37,
+  "prod_002": 36
+ },
+ "stock despues": {
+  "prod_001": 36,
+  "prod_002": 35
+ }
+}

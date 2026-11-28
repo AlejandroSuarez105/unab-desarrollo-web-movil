@@ -1,7 +1,7 @@
 {
  "suite": "retencion",
- "ejecutado": "2026-11-08T22:00:01Z",
- "segundos": 43.1,
+ "ejecutado": "2026-11-28T01:50:27Z",
+ "segundos": 41.9,
  "total": 14,
  "ok": 14,
  "casos": [
@@ -69,13 +69,13 @@
    "id": "RET-09",
    "descripcion": "orders-service: el pedido entregado hace pocos dias conserva calle y telefono",
    "estado": "OK",
-   "observado": "calle='Calle Ficticia 681456'"
+   "observado": "calle='Calle Ficticia 949930'"
   },
   {
    "id": "RET-10",
    "descripcion": "clients-service: el cliente dado de baja hace 25 meses queda anonimizado; el de hace 100 dias y el activo conservan sus datos",
    "estado": "OK",
-   "observado": "baja 25 m: nombre='[eliminado]' run='ANON-cli_0021'; baja 100 d: nombre='Cliente retr 119063'; activo: nombre='Cliente reta 440900'"
+   "observado": "baja 25 m: nombre='[eliminado]' run='ANON-cli_0021'; baja 100 d: nombre='Cliente retr 313231'; activo: nombre='Cliente reta 767105'"
   },
   {
    "id": "RET-11",

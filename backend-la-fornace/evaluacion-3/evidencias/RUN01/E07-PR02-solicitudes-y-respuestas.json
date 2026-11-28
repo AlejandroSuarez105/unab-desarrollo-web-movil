@@ -1,0 +1,18 @@
+[
+ {
+  "hora": "2026-11-27T22:15:41-03:00",
+  "metodo": "GET",
+  "url": "https://127.0.0.1:8443/api/v1/products?limit=100",
+  "estado": 503,
+  "X-Request-Id": "req_f78b98564837",
+  "respuesta": "{\"error\": {\"codigo\": \"SERVICIO_NO_DISPONIBLE\", \"mensaje\": \"Servicio no disponible. Intenta de nuevo en un momento.\", \"requestId\": \"req_f78b98564837\"}}"
+ },
+ {
+  "hora": "2026-11-27T22:15:44-03:00",
+  "metodo": "GET",
+  "url": "https://127.0.0.1:8443/api/v1/products?limit=100",
+  "estado": 503,
+  "X-Request-Id": "req_1fda27f55fbe",
+  "respuesta": "{\"error\": {\"codigo\": \"SERVICIO_NO_DISPONIBLE\", \"mensaje\": \"Servicio no disponible. Intenta de nuevo en un momento.\", \"requestId\": \"req_1fda27f55fbe\"}}"
+ }
+]

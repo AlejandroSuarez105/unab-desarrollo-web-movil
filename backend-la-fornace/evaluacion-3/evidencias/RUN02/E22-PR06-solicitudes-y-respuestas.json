@@ -1,0 +1,44 @@
+[
+ {
+  "hora": "2026-11-27T22:33:15-03:00",
+  "metodo": "GET",
+  "url": "https://127.0.0.1:8443/api/v1/products?limit=100",
+  "estado": 200,
+  "X-Request-Id": "req_4e00087cd718",
+  "respuesta": "[{\"id\":\"prod_001\",\"nombre\":\"Napolitana\",\"categoria\":\"clasica\",\"descripcion\":\"Salsa de tomate, mozzarella, jamón, orégano fresco.\",\"precio\":8990,\"imagen\":\"https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?w=600&q=80\",\"destacado\":true,\"disponible\":true},{\"id\":\"prod_002\",\"nombre\":\"Margarita\",\"categoria\":\"clasica\",\"descripcion\":\"Tomate San Marzano, mozzarella fior di latte, albahaca.\",\"precio\":7990,\"imagen\":\"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80\",\"destacado\":true,\"disponible\":true},{\"id\":\"prod_003\",\"nombre\":\"Cuatro Quesos\",\"categoria\":\"premium\",\"descripcion\":\"Mozzarella, gorgonzola, parmesano, provolone ahumado.\",\"precio\":10990,\"imagen\":\"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80\",\"destacado\":true,\"disponible\":true},{\"id\":\"prod_004\",\"nombre\":\"Prosciutto e Funghi\",\"categoria\":\"premium\",\"descripcion\":\"Jamón crudo, champiñones laminados, rúcula, parmesano.\",\"precio\":11990,\"imagen\":\"https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?w=600&q=80\",\"destacado\":false,\"disponible\":true},{\"id\":\"prod_005\",\"nombre\":\"Diávola\",\"categoria\":\"premium\",\"descripcion\":\"Salame picante, mozzarella, chili flakes, aceite de oliva.\",\"precio\":10490,\"imagen\":\"https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&q=80\",\"destacado\":false,\"disponible\":true},{\"id\":\"prod_006\",\"nombre\":\"Vegetariana\",\"categoria\":\"clasica\",\"descripcion\":\"Pimentón, zapallo italiano, cebolla morada, aceitunas.\",\"precio\":9490,\"imagen\":\"htt ...(recortado: 3130 caracteres en total)"
+ },
+ {
+  "hora": "2026-11-27T22:33:15-03:00",
+  "metodo": "GET",
+  "url": "https://127.0.0.1:8443/api/v1/products?limit=100",
+  "estado": 200,
+  "X-Request-Id": "req_e6b1b972abd1",
+  "respuesta": "[{\"id\":\"prod_001\",\"nombre\":\"Napolitana\",\"categoria\":\"clasica\",\"descripcion\":\"Salsa de tomate, mozzarella, jamón, orégano fresco.\",\"precio\":8990,\"imagen\":\"https://images.unsplash.com/photo-1595854341625-f33ee10dbf94?w=600&q=80\",\"destacado\":true,\"disponible\":true},{\"id\":\"prod_002\",\"nombre\":\"Margarita\",\"categoria\":\"clasica\",\"descripcion\":\"Tomate San Marzano, mozzarella fior di latte, albahaca.\",\"precio\":7990,\"imagen\":\"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80\",\"destacado\":true,\"disponible\":true},{\"id\":\"prod_003\",\"nombre\":\"Cuatro Quesos\",\"categoria\":\"premium\",\"descripcion\":\"Mozzarella, gorgonzola, parmesano, provolone ahumado.\",\"precio\":10990,\"imagen\":\"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=600&q=80\",\"destacado\":true,\"disponible\":true},{\"id\":\"prod_004\",\"nombre\":\"Prosciutto e Funghi\",\"categoria\":\"premium\",\"descripcion\":\"Jamón crudo, champiñones laminados, rúcula, parmesano.\",\"precio\":11990,\"imagen\":\"https://images.unsplash.com/photo-1541745537411-b8046dc6d66c?w=600&q=80\",\"destacado\":false,\"disponible\":true},{\"id\":\"prod_005\",\"nombre\":\"Diávola\",\"categoria\":\"premium\",\"descripcion\":\"Salame picante, mozzarella, chili flakes, aceite de oliva.\",\"precio\":10490,\"imagen\":\"https://images.unsplash.com/photo-1628840042765-356cda07504e?w=600&q=80\",\"destacado\":false,\"disponible\":true},{\"id\":\"prod_006\",\"nombre\":\"Vegetariana\",\"categoria\":\"clasica\",\"descripcion\":\"Pimentón, zapallo italiano, cebolla morada, aceitunas.\",\"precio\":9490,\"imagen\":\"htt ...(recortado: 3130 caracteres en total)"
+ },
+ {
+  "hora": "2026-11-27T22:33:16-03:00",
+  "metodo": "POST",
+  "url": "https://127.0.0.1:8443/api/v1/auth/login",
+  "estado": 200,
+  "X-Request-Id": "req_cfc2357563aa",
+  "cuerpos": "no se guardan (ruta de autenticacion)"
+ },
+ {
+  "hora": "2026-11-27T22:33:16-03:00",
+  "metodo": "POST",
+  "url": "https://127.0.0.1:8443/api/v1/orders",
+  "estado": 201,
+  "X-Request-Id": "req_f7a9b9a6e209",
+  "enviado": "{\"items\":[{\"productoId\":\"prod_002\",\"cantidad\":1}]}",
+  "respuesta": "{\"id\":\"ped_0002\",\"estado\":\"pendiente_pago\",\"items\":[{\"productoId\":\"prod_002\",\"nombre\":\"Margarita\",\"precioUnitario\":7990,\"cantidad\":1}],\"total\":7990,\"direccionEntrega\":{\"calle\":\"Pasaje Ficticio 78\",\"comuna\":\"Maipú\",\"referencia\":\"\"},\"creadoEn\":\"2026-11-28T01:33:16Z\",\"expiraEn\":\"2026-11-28T01:48:16Z\"}"
+ },
+ {
+  "hora": "2026-11-27T22:33:16-03:00",
+  "metodo": "POST",
+  "url": "https://127.0.0.1:8443/api/v1/orders",
+  "estado": 201,
+  "X-Request-Id": "req_05adb730d8ae",
+  "enviado": "{\"items\":[{\"productoId\":\"prod_002\",\"cantidad\":1}]}",
+  "respuesta": "{\"id\":\"ped_0002\",\"estado\":\"pendiente_pago\",\"items\":[{\"productoId\":\"prod_002\",\"nombre\":\"Margarita\",\"precioUnitario\":7990,\"cantidad\":1}],\"total\":7990,\"direccionEntrega\":{\"calle\":\"Pasaje Ficticio 78\",\"comuna\":\"Maipú\",\"referencia\":\"\"},\"creadoEn\":\"2026-11-28T01:33:16Z\",\"expiraEn\":\"2026-11-28T01:48:16Z\"}"
+ }
+]

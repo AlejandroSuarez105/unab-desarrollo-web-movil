@@ -1,4 +1,4 @@
-$ C:\Users\Alejandro\Desktop\La-Fornace-Backend-probar-todo\La-Fornace-Backend\.venv\Scripts\python.exe scripts/compose.py probar
+$ C:\Users\Alejandro\Desktop\unab-desarrollo-web-movil\backend-la-fornace\impl\.venv\Scripts\python.exe scripts/compose.py probar
 [OK   ] CMP-NET-01: Solo publican puerto el API Gateway (8443), el frontend (8080) y el simulador del proveedor de pago (9201), todos en 127.0.0.1 -> {"api-gateway": [["127.0.0.1", 8443]], "frontend": [["127.0.0.1", 8080]], "pasarela-prueba": [["127.0.0.1", 9201]]}
 [OK   ] CMP-NET-02: Todos los contenedores del sistema estan en ejecucion y sanos -> 15 contenedores en ejecucion
 [OK   ] CMP-NET-03: La red privada es interna (sin salida a Internet); solo el API Gateway, el frontend y el simulador de pago estan en la red publica -> privada.internal=True; publica=['api-gateway', 'frontend', 'pasarela-prueba']
@@ -28,8 +28,8 @@ $ C:\Users\Alejandro\Desktop\La-Fornace-Backend-probar-todo\La-Fornace-Backend\.
 [OK   ] CMP-12: Los registros compartidos no contienen contraseñas, correos ni direcciones de las pruebas -> 4 valores buscados en /logs; coincidencias=0
 == compose_interna: 18/18 OK
 
- Container fornace-herramientas-run-0730d1647b75 Creating 
- Container fornace-herramientas-run-0730d1647b75 Created 
+ Container fornace-herramientas-run-1abee12c2635 Creating 
+ Container fornace-herramientas-run-1abee12c2635 Created 
 
 [OK   ] CMP-NET-09: Las pruebas internas (acceso directo, GraphQL directo y compra completa) terminan sin fallas -> 18/18 OK
 == compose_red: 10/10 OK

@@ -1,0 +1,24 @@
+{
+ "auth_db.sesiones de cta_0001 (sin el hash del token)": [
+  {
+   "cuentaId": "cta_0001",
+   "expiraEn": "2000-01-01T00:00:00Z",
+   "activa": true
+  },
+  {
+   "cuentaId": "cta_0001",
+   "expiraEn": "2000-01-01T00:00:00Z",
+   "activa": true
+  },
+  {
+   "cuentaId": "cta_0001",
+   "expiraEn": "2000-01-01T00:00:00Z",
+   "activa": true
+  },
+  {
+   "cuentaId": "cta_0001",
+   "expiraEn": "2000-01-01T00:00:00Z",
+   "activa": true
+  }
+ ]
+}

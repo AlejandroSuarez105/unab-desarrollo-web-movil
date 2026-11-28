@@ -1,0 +1,37 @@
+{
+ "consulta": "inventory_db.productos {retirado:false, categoria != combo}",
+ "resultado": [
+  [
+   "Bebida 500ml",
+   1990
+  ],
+  [
+   "Cuatro Quesos",
+   10990
+  ],
+  [
+   "Diávola",
+   10490
+  ],
+  [
+   "Margarita",
+   7990
+  ],
+  [
+   "Napolitana",
+   8990
+  ],
+  [
+   "Pan de Ajo",
+   3490
+  ],
+  [
+   "Prosciutto e Funghi",
+   11990
+  ],
+  [
+   "Vegetariana",
+   9490
+  ]
+ ]
+}

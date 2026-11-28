@@ -1,0 +1,2 @@
+# lineas con requestId req_f78b98564837
+api-gateway          {"ts": "2026-11-27T22:15:41", "servicio": "api-gateway", "evento": "acceso", "requestId": "req_f78b98564837", "verbo": "GET", "ruta": "/api/v1/products", "estado": 503, "ms": 2054, "cuentaId": null}

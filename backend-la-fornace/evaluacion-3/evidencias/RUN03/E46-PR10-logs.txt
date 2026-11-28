@@ -1,0 +1,8 @@
+# lineas con requestId req_b67ba1088126
+api-gateway          {"ts": "2026-11-27T22:36:44", "servicio": "api-gateway", "evento": "pide_validacion_auth", "requestId": "req_b67ba1088126", "destino": "auth-service /internal/introspect"}
+api-gateway          {"ts": "2026-11-27T22:36:44", "servicio": "api-gateway", "evento": "auth_responde", "requestId": "req_b67ba1088126", "tokenValido": false}
+api-gateway          {"ts": "2026-11-27T22:36:44", "servicio": "api-gateway", "evento": "acceso", "requestId": "req_b67ba1088126", "verbo": "GET", "ruta": "/api/v1/orders", "estado": 401, "ms": 10, "cuentaId": null}
+auth-service         {"ts": "2026-11-27T22:36:44", "servicio": "auth-service", "evento": "secreto_aceptado", "requestId": "req_b67ba1088126", "llamador": "api-gateway", "secreto": "services/gateway-introspect"}
+auth-service         {"ts": "2026-11-27T22:36:44", "servicio": "auth-service", "evento": "db_consulta", "requestId": "req_b67ba1088126", "base": "auth_db", "coleccion": "sesiones", "encontrada": true}
+auth-service         {"ts": "2026-11-27T22:36:44", "servicio": "auth-service", "evento": "token_validado", "requestId": "req_b67ba1088126", "pidio": "api-gateway", "valido": false}
+auth-service         {"ts": "2026-11-27T22:36:44", "servicio": "auth-service", "evento": "acceso", "requestId": "req_b67ba1088126", "verbo": "POST", "ruta": "/internal/introspect", "estado": 200, "ms": 3, "cuentaId": null}

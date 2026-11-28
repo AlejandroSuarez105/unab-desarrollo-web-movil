@@ -1,0 +1,19 @@
+Modo local (esperado 193 en la bateria completa)
+  carga                        11/11
+  e2e_frontend                 27/27
+  fallos_F1_F2_F3_F4_F6_F7     6/6
+  fallos_F5                    1/1
+  gateway                      13/13
+  graphql                      16/16
+  negocio                      73/73
+  retencion                    14/14
+  seguridad                    32/32
+  TOTAL                        193/193
+Docker Compose (esperado 28)
+  compose_interna              18/18
+  compose_red                  10/10
+  TOTAL                        28/28
+
+Local: terminado
+Compose: terminado
+Duracion: 10 min

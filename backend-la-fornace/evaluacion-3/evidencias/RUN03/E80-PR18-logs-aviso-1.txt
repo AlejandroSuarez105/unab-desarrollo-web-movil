@@ -1,0 +1,14 @@
+# lineas con requestId req_e01e1a811566
+api-gateway          {"ts": "2026-11-27T22:37:21", "servicio": "api-gateway", "evento": "enrutado", "requestId": "req_e01e1a811566", "ruta": "R21", "destino": "payments", "rutaInterna": "/payments/webhook", "secreto": "services/gateway-to-payments", "respuesta": 200}
+api-gateway          {"ts": "2026-11-27T22:37:21", "servicio": "api-gateway", "evento": "acceso", "requestId": "req_e01e1a811566", "verbo": "POST", "ruta": "/api/v1/payments/webhook", "estado": 200, "ms": 11, "cuentaId": null}
+inventory-service    {"ts": "2026-11-27T22:37:21", "servicio": "inventory-service", "evento": "secreto_aceptado", "requestId": "req_e01e1a811566", "llamador": "orders-service", "secreto": "services/orders-to-inventory"}
+inventory-service    {"ts": "2026-11-27T22:37:21", "servicio": "inventory-service", "evento": "acceso", "requestId": "req_e01e1a811566", "verbo": "POST", "ruta": "/internal/stock/reservations/ped_0006/confirm", "estado": 200, "ms": 3, "cuentaId": null}
+notifications-service {"ts": "2026-11-27T22:37:21", "servicio": "notifications-service", "evento": "secreto_aceptado", "requestId": "req_e01e1a811566", "llamador": "payments-service", "secreto": "services/payments-to-notifications"}
+notifications-service {"ts": "2026-11-27T22:37:21", "servicio": "notifications-service", "evento": "correo_enviado", "requestId": "req_e01e1a811566", "plantilla": "boleta", "origen": "payments-service"}
+notifications-service {"ts": "2026-11-27T22:37:21", "servicio": "notifications-service", "evento": "acceso", "requestId": "req_e01e1a811566", "verbo": "POST", "ruta": "/internal/emails", "estado": 200, "ms": 17, "cuentaId": null}
+orders-service       {"ts": "2026-11-27T22:37:21", "servicio": "orders-service", "evento": "secreto_aceptado", "requestId": "req_e01e1a811566", "llamador": "payments-service", "secreto": "services/payments-to-orders"}
+orders-service       {"ts": "2026-11-27T22:37:21", "servicio": "orders-service", "evento": "pedido_pagado", "requestId": "req_e01e1a811566", "pedidoId": "ped_0006", "pagoId": "pag_0004"}
+orders-service       {"ts": "2026-11-27T22:37:21", "servicio": "orders-service", "evento": "acceso", "requestId": "req_e01e1a811566", "verbo": "POST", "ruta": "/internal/orders/ped_0006/payment-confirmation", "estado": 200, "ms": 39, "cuentaId": null}
+payments-service     {"ts": "2026-11-27T22:37:21", "servicio": "payments-service", "evento": "secreto_aceptado", "requestId": "req_e01e1a811566", "llamador": "api-gateway", "secreto": "services/gateway-to-payments"}
+payments-service     {"ts": "2026-11-27T22:37:21", "servicio": "payments-service", "evento": "acceso", "requestId": "req_e01e1a811566", "verbo": "POST", "ruta": "/payments/webhook", "estado": 200, "ms": 7, "cuentaId": null}
+payments-service     {"ts": "2026-11-27T22:37:21", "servicio": "payments-service", "evento": "venta_registrada", "requestId": "req_e01e1a811566", "pedidoId": "ped_0006", "boleta": "B-000003"}

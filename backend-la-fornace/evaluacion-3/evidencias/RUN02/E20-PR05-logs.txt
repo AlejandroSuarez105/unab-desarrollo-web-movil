@@ -1,0 +1,13 @@
+# lineas con requestId req_1c97735a1ab3
+api-gateway          {"ts": "2026-11-27T22:33:14", "servicio": "api-gateway", "evento": "pide_validacion_auth", "requestId": "req_1c97735a1ab3", "destino": "auth-service /internal/introspect"}
+api-gateway          {"ts": "2026-11-27T22:33:14", "servicio": "api-gateway", "evento": "auth_responde", "requestId": "req_1c97735a1ab3", "tokenValido": true, "cuentaId": "cta_0002", "rol": "cliente"}
+api-gateway          {"ts": "2026-11-27T22:33:14", "servicio": "api-gateway", "evento": "enrutado", "requestId": "req_1c97735a1ab3", "ruta": "R12", "destino": "orders", "rutaInterna": "/orders", "secreto": "services/gateway-to-orders", "respuesta": 422}
+api-gateway          {"ts": "2026-11-27T22:33:14", "servicio": "api-gateway", "evento": "acceso", "requestId": "req_1c97735a1ab3", "verbo": "POST", "ruta": "/api/v1/orders", "estado": 422, "ms": 31, "cuentaId": "cta_0002"}
+auth-service         {"ts": "2026-11-27T22:33:14", "servicio": "auth-service", "evento": "secreto_aceptado", "requestId": "req_1c97735a1ab3", "llamador": "api-gateway", "secreto": "services/gateway-introspect"}
+auth-service         {"ts": "2026-11-27T22:33:14", "servicio": "auth-service", "evento": "db_consulta", "requestId": "req_1c97735a1ab3", "base": "auth_db", "coleccion": "sesiones", "encontrada": true}
+auth-service         {"ts": "2026-11-27T22:33:14", "servicio": "auth-service", "evento": "token_validado", "requestId": "req_1c97735a1ab3", "pidio": "api-gateway", "valido": true, "cuentaId": "cta_0002", "rol": "cliente"}
+auth-service         {"ts": "2026-11-27T22:33:14", "servicio": "auth-service", "evento": "acceso", "requestId": "req_1c97735a1ab3", "verbo": "POST", "ruta": "/internal/introspect", "estado": 200, "ms": 5, "cuentaId": null}
+clients-service      {"ts": "2026-11-27T22:33:14", "servicio": "clients-service", "evento": "secreto_aceptado", "requestId": "req_1c97735a1ab3", "llamador": "orders-service", "secreto": "services/orders-to-clients"}
+clients-service      {"ts": "2026-11-27T22:33:14", "servicio": "clients-service", "evento": "acceso", "requestId": "req_1c97735a1ab3", "verbo": "GET", "ruta": "/internal/clients/by-account/cta_0002", "estado": 200, "ms": 2, "cuentaId": null}
+orders-service       {"ts": "2026-11-27T22:33:14", "servicio": "orders-service", "evento": "secreto_aceptado", "requestId": "req_1c97735a1ab3", "llamador": "api-gateway", "secreto": "services/gateway-to-orders"}
+orders-service       {"ts": "2026-11-27T22:33:14", "servicio": "orders-service", "evento": "acceso", "requestId": "req_1c97735a1ab3", "verbo": "POST", "ruta": "/orders", "estado": 422, "ms": 16, "cuentaId": "cta_0002"}

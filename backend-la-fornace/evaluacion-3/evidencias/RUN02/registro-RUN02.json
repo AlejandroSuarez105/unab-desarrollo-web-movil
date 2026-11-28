@@ -1,0 +1,944 @@
+{
+ "ejecucion": "RUN02",
+ "version": "039af58",
+ "inicio": "2026-11-27T22:32:49-03:00",
+ "fin": "2026-11-27T22:34:41-03:00",
+ "ejecutor": "Alejandro Suarez",
+ "entorno": {
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "python": "3.14.10",
+  "navegador": "Chromium 153.0.8010.12 (Playwright, sin interfaz)",
+  "modo": "local (scripts/stack.py): cada servicio es un proceso del equipo",
+  "mongodb": "MongoDB 9.0.8",
+  "vault": "Vault v1.18.5",
+  "activemq": "apache-activemq-6.2.0",
+  "viewports": "escritorio 1366x768; movil 390x844 emulado (Chromium, is_mobile)"
+ },
+ "pruebas": [
+  {
+   "id": "PR01",
+   "flujo": "F01",
+   "criterio": "CA01",
+   "titulo": "Catalogo: la pantalla muestra los productos de la base (escritorio)",
+   "viewport": "1366x768",
+   "esperado": "el menu lista los mismos nombres y precios que inventory_db; GET /products 200",
+   "observado": "pantalla muestra 8 productos; base tiene 8; nombres y precios iguales=True; GET /products -> 200",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_34b25e535b4b"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E01",
+     "tipo": "captura",
+     "archivo": "E01-PR01-menu.png"
+    },
+    {
+     "id": "RUN02-E02",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E02-PR01-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E03",
+     "tipo": "consulta a la base",
+     "archivo": "E03-PR01-bd-productos.json"
+    },
+    {
+     "id": "RUN02-E04",
+     "tipo": "logs del backend",
+     "archivo": "E04-PR01-logs.txt"
+    }
+   ],
+   "inicio": "2026-11-27T22:32:50-03:00",
+   "fin": "2026-11-27T22:32:54-03:00"
+  },
+  {
+   "id": "PR02",
+   "flujo": "F01",
+   "criterio": "CA02",
+   "titulo": "Catalogo con inventory-service detenido (menu y carrito)",
+   "viewport": "1366x768",
+   "esperado": "GET /products 503; el menu muestra un mensaje de error y no dice que no hay productos; el carrito muestra el error en vez de quedar en blanco",
+   "observado": "GET /products -> [503, 503]; menu: mensaje de error visible=True, la grilla dice \"No hay productos disponibles por ahora\"=False; carrito: mensaje de error=True, resumen con total visible=False",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_d80879988742",
+    "req_b5be99cc5aa3"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E05",
+     "tipo": "captura",
+     "archivo": "E05-PR02-menu-sin-inventory.png"
+    },
+    {
+     "id": "RUN02-E06",
+     "tipo": "captura",
+     "archivo": "E06-PR02-carrito-sin-inventory.png"
+    },
+    {
+     "id": "RUN02-E07",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E07-PR02-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E08",
+     "tipo": "logs del backend",
+     "archivo": "E08-PR02-logs.txt"
+    }
+   ],
+   "inicio": "2026-11-27T22:32:54-03:00",
+   "fin": "2026-11-27T22:33:05-03:00"
+  },
+  {
+   "id": "PR03",
+   "flujo": "F01",
+   "criterio": "CA03",
+   "titulo": "Catalogo se recupera al volver inventory-service",
+   "viewport": "1366x768",
+   "esperado": "al reiniciar inventory el menu vuelve a mostrar productos sin reiniciar el frontend",
+   "observado": "con inventory-service reiniciado el menu vuelve a mostrar 8 productos",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_5fa5e8d448b7"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E09",
+     "tipo": "captura",
+     "archivo": "E09-PR03-menu-recuperado.png"
+    },
+    {
+     "id": "RUN02-E10",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E10-PR03-solicitudes-y-respuestas.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:33:05-03:00",
+   "fin": "2026-11-27T22:33:05-03:00"
+  },
+  {
+   "id": "PR04",
+   "flujo": "F04",
+   "criterio": "CA04",
+   "titulo": "Compra completa: pedido, pago y verificacion en otra sesion (escritorio)",
+   "viewport": "1366x768",
+   "esperado": "pantalla \"Pago confirmado\"; pedido pagado en orders_db con el total del carrito; 1 venta; stock -1 por producto; visible como Pagado en otra sesion",
+   "observado": "pedido ped_0001: pantalla \"Pago confirmado. Tu pedido está en cola \"; total carrito=16980, total en base=16980; estado en base=pagado; ventas=1; stock {'prod_001': 40, 'prod_002': 40} -> {'prod_001': 39, 'prod_002': 39}; visible como Pagado en otra sesion=True",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_697e51bc5214",
+    "req_9476c40671ad",
+    "req_476ca06406f0",
+    "req_0c7384c81f62",
+    "req_96be1a070364",
+    "req_4d7e700fd73b",
+    "req_1dce49dd8849",
+    "req_f2f7f88aaa3c",
+    "req_fdc5e06038d1"
+   ],
+   "referencia": "ped_0001",
+   "evidencias": [
+    {
+     "id": "RUN02-E11",
+     "tipo": "captura",
+     "archivo": "E11-PR04-carrito.png"
+    },
+    {
+     "id": "RUN02-E12",
+     "tipo": "captura",
+     "archivo": "E12-PR04-pasarela.png"
+    },
+    {
+     "id": "RUN02-E13",
+     "tipo": "captura",
+     "archivo": "E13-PR04-retorno.png"
+    },
+    {
+     "id": "RUN02-E14",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E14-PR04-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E15",
+     "tipo": "logs del backend",
+     "archivo": "E15-PR04-logs-crear-pedido.txt"
+    },
+    {
+     "id": "RUN02-E16",
+     "tipo": "captura",
+     "archivo": "E16-PR04-mis-pedidos-otra-sesion.png"
+    },
+    {
+     "id": "RUN02-E17",
+     "tipo": "consulta a la base",
+     "archivo": "E17-PR04-bd-pedido.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:33:05-03:00",
+   "fin": "2026-11-27T22:33:11-03:00"
+  },
+  {
+   "id": "PR05",
+   "flujo": "F04",
+   "criterio": "CA05",
+   "titulo": "Pedido con comuna fuera de cobertura",
+   "viewport": "1366x768",
+   "esperado": "POST /orders 422; mensaje de cobertura (3 km) en el carrito; no se crea pedido",
+   "observado": "POST /orders -> [422]; mensaje: \"Solo despachamos dentro de 3 km del local. (código de soporte: req_1c97735a1ab3)\"; pedidos en la base 1 -> 1",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_ce01f1b570bb",
+    "req_e88b3cda5351",
+    "req_e33def0ac4a5",
+    "req_7b88c0378964",
+    "req_8b1b665ffb66",
+    "req_09c4e3d99d9a",
+    "req_1c97735a1ab3"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E18",
+     "tipo": "captura",
+     "archivo": "E18-PR05-carrito-fuera-de-cobertura.png"
+    },
+    {
+     "id": "RUN02-E19",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E19-PR05-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E20",
+     "tipo": "logs del backend",
+     "archivo": "E20-PR05-logs.txt"
+    },
+    {
+     "id": "RUN02-E21",
+     "tipo": "consulta a la base",
+     "archivo": "E21-PR05-bd-conteo-pedidos.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:33:11-03:00",
+   "fin": "2026-11-27T22:33:15-03:00"
+  },
+  {
+   "id": "PR06",
+   "flujo": "F04",
+   "criterio": "CA06",
+   "titulo": "Reintento del mismo pedido con la misma Idempotency-Key",
+   "viewport": "1366x768",
+   "esperado": "los dos envios devuelven el mismo pedido; la base suma un solo pedido",
+   "observado": "primer envio -> ped_0002, segundo envio -> ped_0002; pedidos en la base 1 -> 2",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_4e00087cd718",
+    "req_e6b1b972abd1",
+    "req_cfc2357563aa",
+    "req_f7a9b9a6e209",
+    "req_05adb730d8ae"
+   ],
+   "referencia": "ped_0002",
+   "evidencias": [
+    {
+     "id": "RUN02-E22",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E22-PR06-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E23",
+     "tipo": "logs del backend",
+     "archivo": "E23-PR06-logs-req_cfc2357563aa.txt"
+    },
+    {
+     "id": "RUN02-E24",
+     "tipo": "logs del backend",
+     "archivo": "E24-PR06-logs-req_f7a9b9a6e209.txt"
+    },
+    {
+     "id": "RUN02-E25",
+     "tipo": "logs del backend",
+     "archivo": "E25-PR06-logs-req_05adb730d8ae.txt"
+    },
+    {
+     "id": "RUN02-E26",
+     "tipo": "consulta a la base",
+     "archivo": "E26-PR06-bd-conteo-pedidos.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:33:15-03:00",
+   "fin": "2026-11-27T22:33:20-03:00"
+  },
+  {
+   "id": "PR07",
+   "flujo": "F04",
+   "criterio": "CA07",
+   "titulo": "Confirmar pedido con inventory-service detenido y reintentar al volver",
+   "viewport": "1366x768",
+   "esperado": "mensaje de error en el carrito y ningun pedido creado; al volver el servicio, el mismo carrito crea un pedido",
+   "observado": "POST /orders -> [503, 201]; mensaje con inventory caido: \"No pudimos reservar tu pedido. Intenta de nuevo en un momento. (código de soporte: req_549f8567d7d0)\"; pedidos 2 -> 2 (caido) -> 3 (al reintentar)",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_fe80b434f4ec",
+    "req_d0fb3dd6b395",
+    "req_1c9b7a50a6f1",
+    "req_f370c9778886",
+    "req_e96ac7b9d37d",
+    "req_c79a2e26a82b",
+    "req_549f8567d7d0",
+    "req_12e0b8bbb1f9",
+    "req_1e490ec71922"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E27",
+     "tipo": "captura",
+     "archivo": "E27-PR07-carrito-sin-inventory.png"
+    },
+    {
+     "id": "RUN02-E28",
+     "tipo": "captura",
+     "archivo": "E28-PR07-reintento-ok-pasarela.png"
+    },
+    {
+     "id": "RUN02-E29",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E29-PR07-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E30",
+     "tipo": "logs del backend",
+     "archivo": "E30-PR07-logs-req_549f8567d7d0.txt"
+    },
+    {
+     "id": "RUN02-E31",
+     "tipo": "logs del backend",
+     "archivo": "E31-PR07-logs-req_12e0b8bbb1f9.txt"
+    },
+    {
+     "id": "RUN02-E32",
+     "tipo": "consulta a la base",
+     "archivo": "E32-PR07-bd-conteo-pedidos.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:33:20-03:00",
+   "fin": "2026-11-27T22:33:36-03:00"
+  },
+  {
+   "id": "PR08",
+   "flujo": "F05",
+   "criterio": "CA08",
+   "titulo": "Detalle del pedido propio por GraphQL coincide con la base (escritorio)",
+   "viewport": "1366x768",
+   "esperado": "una llamada GraphQL 200; el detalle muestra el mismo estado y total que orders_db",
+   "observado": "pedido ped_0001: estado en base=pagado, total en base=16980; el detalle muestra ese estado y total=True; llamadas GraphQL=1",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_0c8e8a5147fa",
+    "req_cdc188b3249f",
+    "req_aacd0d068629",
+    "req_c5e9a78a532f",
+    "req_5baed3ad9561"
+   ],
+   "referencia": "ped_0001",
+   "evidencias": [
+    {
+     "id": "RUN02-E33",
+     "tipo": "captura",
+     "archivo": "E33-PR08-detalle.png"
+    },
+    {
+     "id": "RUN02-E34",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E34-PR08-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E35",
+     "tipo": "logs del backend",
+     "archivo": "E35-PR08-logs.txt"
+    },
+    {
+     "id": "RUN02-E36",
+     "tipo": "consulta a la base",
+     "archivo": "E36-PR08-bd-pedido.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:33:36-03:00",
+   "fin": "2026-11-27T22:33:39-03:00"
+  },
+  {
+   "id": "PR09",
+   "flujo": "F05",
+   "criterio": "CA09",
+   "titulo": "Otro cliente intenta ver y anular un pedido ajeno",
+   "viewport": "1366x768",
+   "esperado": "REST 404 NO_ENCONTRADO, GraphQL NO_ENCONTRADO, anular 404; el pedido no cambia en la base",
+   "observado": "pedro intenta ver y anular ped_0001 (de camila): REST 404 NO_ENCONTRADO, GraphQL NO_ENCONTRADO, anular 404 NO_ENCONTRADO; pedido sin cambios=True",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_181f63f9d5db",
+    "req_1c85738fa3e4",
+    "req_eed968f2fac3",
+    "req_18effa99d863",
+    "req_4e75412775cc",
+    "req_b61dae94ee81",
+    "req_4c59fae2004b"
+   ],
+   "referencia": "ped_0001",
+   "evidencias": [
+    {
+     "id": "RUN02-E37",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E37-PR09-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E38",
+     "tipo": "logs del backend",
+     "archivo": "E38-PR09-logs-req_4e75412775cc.txt"
+    },
+    {
+     "id": "RUN02-E39",
+     "tipo": "logs del backend",
+     "archivo": "E39-PR09-logs-req_b61dae94ee81.txt"
+    },
+    {
+     "id": "RUN02-E40",
+     "tipo": "logs del backend",
+     "archivo": "E40-PR09-logs-req_4c59fae2004b.txt"
+    },
+    {
+     "id": "RUN02-E41",
+     "tipo": "consulta a la base",
+     "archivo": "E41-PR09-bd-pedido-ajeno.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:33:39-03:00",
+   "fin": "2026-11-27T22:33:44-03:00"
+  },
+  {
+   "id": "PR10",
+   "flujo": "F05",
+   "criterio": "CA10",
+   "titulo": "Sin sesion y con sesion vencida",
+   "viewport": "1366x768",
+   "esperado": "sin sesion redirige a iniciar sesion; con sesion vencida responde 401, borra el token y muestra \"Tu sesion vencio\"",
+   "observado": "sin sesion: redirige a index.html?login=1; sesion vencida: mensaje \"Tu sesión venció o no es válida. Inicia sesión de nuevo. (código de soporte: req_064f79dd27cc)\", token borrado=True, respuestas 401=1",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_df397952f617",
+    "req_bd7879ac242e",
+    "req_bc41ccdaf37f",
+    "req_acddf1a8df15",
+    "req_93a0731ca06f",
+    "req_4af87dd4979d",
+    "req_064f79dd27cc"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E42",
+     "tipo": "captura",
+     "archivo": "E42-PR10-sin-sesion.png"
+    },
+    {
+     "id": "RUN02-E43",
+     "tipo": "consulta a la base",
+     "archivo": "E43-PR10-bd-sesiones.json"
+    },
+    {
+     "id": "RUN02-E44",
+     "tipo": "captura",
+     "archivo": "E44-PR10-sesion-expirada.png"
+    },
+    {
+     "id": "RUN02-E45",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E45-PR10-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E46",
+     "tipo": "logs del backend",
+     "archivo": "E46-PR10-logs.txt"
+    }
+   ],
+   "inicio": "2026-11-27T22:33:44-03:00",
+   "fin": "2026-11-27T22:33:49-03:00"
+  },
+  {
+   "id": "PR11",
+   "flujo": "F05",
+   "criterio": "CA11",
+   "titulo": "Cliente intenta entrar al panel y pedir el reporte de ventas",
+   "viewport": "1366x768",
+   "esperado": "el panel lo devuelve al inicio; el reporte responde 403 SIN_PERMISO",
+   "observado": "cliente abre panel.html: termina en index.html?login=1; pide el reporte de ventas: 403 SIN_PERMISO",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_760bb1c214bf",
+    "req_a566984e0358",
+    "req_1af331234c7e",
+    "req_b6bf7c72e439",
+    "req_d0d682c273c5",
+    "req_f2465e92fee0"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E47",
+     "tipo": "captura",
+     "archivo": "E47-PR11-cliente-en-panel.png"
+    },
+    {
+     "id": "RUN02-E48",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E48-PR11-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E49",
+     "tipo": "logs del backend",
+     "archivo": "E49-PR11-logs.txt"
+    }
+   ],
+   "inicio": "2026-11-27T22:33:49-03:00",
+   "fin": "2026-11-27T22:33:54-03:00"
+  },
+  {
+   "id": "PR12",
+   "flujo": "F05",
+   "criterio": "CA12",
+   "titulo": "Detalle por GraphQL con inventory-service detenido",
+   "viewport": "1366x768",
+   "esperado": "la pantalla avisa que falta informacion; no muestra el detalle como si estuviera completo",
+   "observado": "GraphQL devolvio datos parciales=True con errores ['SUBSISTEMA_NO_DISPONIBLE ', 'SUBSISTEMA_NO_DISPONIBLE ']; la pantalla avisa que falta informacion=True",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_29bc614927a9",
+    "req_83c2afc71f13",
+    "req_99ef5792a3d2",
+    "req_cd76109a779c",
+    "req_99de9e60f909"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E50",
+     "tipo": "captura",
+     "archivo": "E50-PR12-detalle-sin-inventory.png"
+    },
+    {
+     "id": "RUN02-E51",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E51-PR12-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E52",
+     "tipo": "logs del backend",
+     "archivo": "E52-PR12-logs.txt"
+    },
+    {
+     "id": "RUN02-E53",
+     "tipo": "respuesta graphql",
+     "archivo": "E53-PR12-graphql-parcial.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:33:54-03:00",
+   "fin": "2026-11-27T22:34:02-03:00"
+  },
+  {
+   "id": "PR13",
+   "flujo": "F05",
+   "criterio": "CA13",
+   "titulo": "Consulta GraphQL que supera el limite de costo",
+   "viewport": "1366x768",
+   "esperado": "error LIMITE_COSTO y sin datos",
+   "observado": "consulta con 3 alias del detalle completo: codigos=['LIMITE_COSTO'], datos=None",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_a0aceb8cbbfb",
+    "req_89fe43dfdbb3",
+    "req_2283cb30d73f",
+    "req_81516c339bb4",
+    "req_5687135a6d2c"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E54",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E54-PR13-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E55",
+     "tipo": "logs del backend",
+     "archivo": "E55-PR13-logs.txt"
+    },
+    {
+     "id": "RUN02-E56",
+     "tipo": "respuesta graphql",
+     "archivo": "E56-PR13-graphql-limite.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:34:02-03:00",
+   "fin": "2026-11-27T22:34:05-03:00"
+  },
+  {
+   "id": "PR14",
+   "flujo": "F01",
+   "criterio": "CA01",
+   "titulo": "Catalogo: la pantalla muestra los productos de la base (movil)",
+   "viewport": "390x844",
+   "esperado": "igual que PR01 en 390x844",
+   "observado": "pantalla muestra 8 productos; base tiene 8; nombres y precios iguales=True; GET /products -> 200; sin desplazamiento horizontal=True",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_ff8cf14069f6"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E57",
+     "tipo": "captura",
+     "archivo": "E57-PR14-menu.png"
+    },
+    {
+     "id": "RUN02-E58",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E58-PR14-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E59",
+     "tipo": "consulta a la base",
+     "archivo": "E59-PR14-bd-productos.json"
+    },
+    {
+     "id": "RUN02-E60",
+     "tipo": "logs del backend",
+     "archivo": "E60-PR14-logs.txt"
+    }
+   ],
+   "inicio": "2026-11-27T22:34:05-03:00",
+   "fin": "2026-11-27T22:34:06-03:00"
+  },
+  {
+   "id": "PR15",
+   "flujo": "F04",
+   "criterio": "CA04",
+   "titulo": "Compra completa (movil)",
+   "viewport": "390x844",
+   "esperado": "igual que PR04 en 390x844",
+   "observado": "pedido ped_0005: pantalla \"Pago confirmado. Tu pedido está en cola \"; total carrito=16980, total en base=16980; estado en base=pagado; ventas=1; stock {'prod_001': 38, 'prod_002': 37} -> {'prod_001': 37, 'prod_002': 36}; visible como Pagado en otra sesion=True; carrito y retorno sin desplazamiento horizontal=True",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_158f1c70063d",
+    "req_17d602737b07",
+    "req_fbaa43d6c21b",
+    "req_e1a97cae602b",
+    "req_e553bfe5fec5",
+    "req_229117134a57",
+    "req_c0d2a50319f1",
+    "req_4adfeedd3ee4",
+    "req_a8de3d1e96c4"
+   ],
+   "referencia": "ped_0005",
+   "evidencias": [
+    {
+     "id": "RUN02-E61",
+     "tipo": "captura",
+     "archivo": "E61-PR15-carrito.png"
+    },
+    {
+     "id": "RUN02-E62",
+     "tipo": "captura",
+     "archivo": "E62-PR15-pasarela.png"
+    },
+    {
+     "id": "RUN02-E63",
+     "tipo": "captura",
+     "archivo": "E63-PR15-retorno.png"
+    },
+    {
+     "id": "RUN02-E64",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E64-PR15-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E65",
+     "tipo": "logs del backend",
+     "archivo": "E65-PR15-logs-crear-pedido.txt"
+    },
+    {
+     "id": "RUN02-E66",
+     "tipo": "captura",
+     "archivo": "E66-PR15-mis-pedidos-otra-sesion.png"
+    },
+    {
+     "id": "RUN02-E67",
+     "tipo": "consulta a la base",
+     "archivo": "E67-PR15-bd-pedido.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:34:06-03:00",
+   "fin": "2026-11-27T22:34:12-03:00"
+  },
+  {
+   "id": "PR16",
+   "flujo": "F05",
+   "criterio": "CA08",
+   "titulo": "Detalle del pedido propio por GraphQL (movil)",
+   "viewport": "390x844",
+   "esperado": "igual que PR08 en 390x844",
+   "observado": "pedido ped_0005: estado en base=pagado, total en base=16980; el detalle muestra ese estado y total=True; llamadas GraphQL=1; sin desplazamiento horizontal=True",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_9422bb1d8a9c",
+    "req_0aece48366e7",
+    "req_00ac1004c8b0",
+    "req_647c8ec1c5f0",
+    "req_88500ea6f5a4"
+   ],
+   "referencia": "ped_0005",
+   "evidencias": [
+    {
+     "id": "RUN02-E68",
+     "tipo": "captura",
+     "archivo": "E68-PR16-detalle.png"
+    },
+    {
+     "id": "RUN02-E69",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E69-PR16-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E70",
+     "tipo": "logs del backend",
+     "archivo": "E70-PR16-logs.txt"
+    },
+    {
+     "id": "RUN02-E71",
+     "tipo": "consulta a la base",
+     "archivo": "E71-PR16-bd-pedido.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:34:12-03:00",
+   "fin": "2026-11-27T22:34:16-03:00"
+  },
+  {
+   "id": "PR17",
+   "flujo": "F04",
+   "criterio": "CA05",
+   "titulo": "Pedido con comuna fuera de cobertura (movil)",
+   "viewport": "390x844",
+   "esperado": "igual que PR05 en 390x844, con el mensaje visible y sin desplazamiento horizontal",
+   "observado": "POST /orders -> [422]; mensaje: \"Solo despachamos dentro de 3 km del local. (código de soporte: req_9a288723b205)\"; pedidos en la base 4 -> 4; sin desplazamiento horizontal=True",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_8352164458de",
+    "req_e10fa4566021",
+    "req_7fcf0678568c",
+    "req_a369de1e6dbb",
+    "req_33384d5cebb5",
+    "req_40d5403dc87c",
+    "req_9a288723b205"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E72",
+     "tipo": "captura",
+     "archivo": "E72-PR17-carrito-fuera-de-cobertura.png"
+    },
+    {
+     "id": "RUN02-E73",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E73-PR17-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E74",
+     "tipo": "logs del backend",
+     "archivo": "E74-PR17-logs.txt"
+    },
+    {
+     "id": "RUN02-E75",
+     "tipo": "consulta a la base",
+     "archivo": "E75-PR17-bd-conteo-pedidos.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:34:16-03:00",
+   "fin": "2026-11-27T22:34:23-03:00"
+  },
+  {
+   "id": "PR18",
+   "flujo": "F04",
+   "criterio": "CA26",
+   "titulo": "El cliente vuelve a la pasarela y aprueba otra vez el mismo pago",
+   "viewport": "1366x768",
+   "esperado": "se reciben 2 avisos firmados del mismo pago; 1 sola venta; pago aprobado; pedido pagado; stock baja una sola vez",
+   "observado": "pedido ped_0006: avisos de pago recibidos=2; ventas=1; pago aprobado; pedido pagado; stock {'prod_001': 37, 'prod_002': 36} -> {'prod_001': 36, 'prod_002': 35}",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_8b97c6dcc06d",
+    "req_e3344f484f65",
+    "req_377dd219d55c",
+    "req_e377f026e7ca",
+    "req_b204d30cd562",
+    "req_73d4605ceedc",
+    "req_0548d5bb19a1",
+    "req_70147edd8334",
+    "req_6e303c16aeb0",
+    "req_03b9a85664e7",
+    "req_fda3f637d93d",
+    "req_d836d0619f0d"
+   ],
+   "referencia": "ped_0006",
+   "evidencias": [
+    {
+     "id": "RUN02-E76",
+     "tipo": "captura",
+     "archivo": "E76-PR18-pasarela-de-nuevo.png"
+    },
+    {
+     "id": "RUN02-E77",
+     "tipo": "captura",
+     "archivo": "E77-PR18-retorno-segundo-aviso.png"
+    },
+    {
+     "id": "RUN02-E78",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E78-PR18-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E79",
+     "tipo": "consulta a la base",
+     "archivo": "E79-PR18-bd-pago-repetido.json"
+    },
+    {
+     "id": "RUN02-E80",
+     "tipo": "logs del backend",
+     "archivo": "E80-PR18-logs-aviso-1.txt"
+    },
+    {
+     "id": "RUN02-E81",
+     "tipo": "logs del backend",
+     "archivo": "E81-PR18-logs-aviso-2.txt"
+    }
+   ],
+   "inicio": "2026-11-27T22:34:23-03:00",
+   "fin": "2026-11-27T22:34:28-03:00"
+  },
+  {
+   "id": "PR19",
+   "flujo": "F05",
+   "criterio": "CA27",
+   "titulo": "Cliente pide por GraphQL un campo reservado al personal",
+   "viewport": "1366x768",
+   "esperado": "error CAMPO_NO_AUTORIZADO y sin datos",
+   "observado": "cliente pide clienteNombre (solo para el personal) de su pedido ped_0006: codigos=['CAMPO_NO_AUTORIZADO'], datos=None",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_dd64abe422f1",
+    "req_c248cf3dd498",
+    "req_a42f365c71fa",
+    "req_5e96455d02e8",
+    "req_2035a8731926"
+   ],
+   "referencia": "ped_0006",
+   "evidencias": [
+    {
+     "id": "RUN02-E82",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E82-PR19-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E83",
+     "tipo": "logs del backend",
+     "archivo": "E83-PR19-logs.txt"
+    },
+    {
+     "id": "RUN02-E84",
+     "tipo": "respuesta graphql",
+     "archivo": "E84-PR19-graphql-campo.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:34:28-03:00",
+   "fin": "2026-11-27T22:34:31-03:00"
+  },
+  {
+   "id": "PR20",
+   "flujo": "F07",
+   "criterio": "CA28",
+   "titulo": "Mi cuenta con orders-service detenido y al volver",
+   "viewport": "1366x768",
+   "esperado": "el perfil (clients) se muestra igual que en la base; la seccion de pedidos dice que no se pudieron cargar; al volver orders se ven los pedidos",
+   "observado": "con orders detenido: perfil \"Camila Rojas Pérez\" (igual a la base=True), pedidos: \"No pudimos cargar tus pedidos ahora.\"; al volver orders: pedidos visibles=True",
+   "estado": "aprobada",
+   "motivo": "",
+   "requestIds": [
+    "req_1be75569f5ea",
+    "req_1f707ad8df11",
+    "req_e282c8676ca7",
+    "req_f0dcc2865b05",
+    "req_86705ff199e9",
+    "req_f1678772a493",
+    "req_c2549313f9c7"
+   ],
+   "referencia": "",
+   "evidencias": [
+    {
+     "id": "RUN02-E85",
+     "tipo": "captura",
+     "archivo": "E85-PR20-mi-cuenta-sin-orders.png"
+    },
+    {
+     "id": "RUN02-E86",
+     "tipo": "captura",
+     "archivo": "E86-PR20-mi-cuenta-recuperada.png"
+    },
+    {
+     "id": "RUN02-E87",
+     "tipo": "solicitudes y respuestas (navegador)",
+     "archivo": "E87-PR20-solicitudes-y-respuestas.json"
+    },
+    {
+     "id": "RUN02-E88",
+     "tipo": "logs del backend",
+     "archivo": "E88-PR20-logs-req_f0dcc2865b05.txt"
+    },
+    {
+     "id": "RUN02-E89",
+     "tipo": "logs del backend",
+     "archivo": "E89-PR20-logs-req_f1678772a493.txt"
+    },
+    {
+     "id": "RUN02-E90",
+     "tipo": "consulta a la base",
+     "archivo": "E90-PR20-bd-perfil.json"
+    }
+   ],
+   "inicio": "2026-11-27T22:34:31-03:00",
+   "fin": "2026-11-27T22:34:40-03:00"
+  }
+ ]
+}

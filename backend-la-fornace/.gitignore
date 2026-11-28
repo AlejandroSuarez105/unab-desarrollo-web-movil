@@ -5,5 +5,3 @@ node_modules/
 __pycache__/
 *.pyc
 *.egg-info/
-
-evaluacion-3/evidencias/RUN0*/

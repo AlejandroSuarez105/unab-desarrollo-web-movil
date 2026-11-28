@@ -1,0 +1,2 @@
+$ C:\Users\Alejandro\Desktop\unab-desarrollo-web-movil\backend-la-fornace\impl\.venv\Scripts\python.exe scripts/stack.py down --todo
+detenido

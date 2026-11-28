@@ -1,0 +1,9 @@
+# lineas con requestId req_8873386ba4ca
+api-gateway          {"ts": "2026-11-27T22:36:48", "servicio": "api-gateway", "evento": "pide_validacion_auth", "requestId": "req_8873386ba4ca", "destino": "auth-service /internal/introspect"}
+api-gateway          {"ts": "2026-11-27T22:36:48", "servicio": "api-gateway", "evento": "auth_responde", "requestId": "req_8873386ba4ca", "tokenValido": true, "cuentaId": "cta_0002", "rol": "cliente"}
+api-gateway          {"ts": "2026-11-27T22:36:48", "servicio": "api-gateway", "evento": "acceso_denegado", "requestId": "req_8873386ba4ca", "cuentaId": "cta_0002", "ruta": "R34", "rolesPermitidos": "administrador,dueno"}
+api-gateway          {"ts": "2026-11-27T22:36:48", "servicio": "api-gateway", "evento": "acceso", "requestId": "req_8873386ba4ca", "verbo": "GET", "ruta": "/api/v1/admin/reports/sales", "estado": 403, "ms": 8, "cuentaId": null}
+auth-service         {"ts": "2026-11-27T22:36:48", "servicio": "auth-service", "evento": "secreto_aceptado", "requestId": "req_8873386ba4ca", "llamador": "api-gateway", "secreto": "services/gateway-introspect"}
+auth-service         {"ts": "2026-11-27T22:36:48", "servicio": "auth-service", "evento": "db_consulta", "requestId": "req_8873386ba4ca", "base": "auth_db", "coleccion": "sesiones", "encontrada": true}
+auth-service         {"ts": "2026-11-27T22:36:48", "servicio": "auth-service", "evento": "token_validado", "requestId": "req_8873386ba4ca", "pidio": "api-gateway", "valido": true, "cuentaId": "cta_0002", "rol": "cliente"}
+auth-service         {"ts": "2026-11-27T22:36:48", "servicio": "auth-service", "evento": "acceso", "requestId": "req_8873386ba4ca", "verbo": "POST", "ruta": "/internal/introspect", "estado": 200, "ms": 4, "cuentaId": null}

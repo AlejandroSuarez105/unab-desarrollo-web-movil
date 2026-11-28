@@ -1,0 +1,7 @@
+$ C:\Users\Alejandro\Desktop\unab-desarrollo-web-movil\backend-la-fornace\impl\.venv\Scripts\python.exe scripts/compose.py down --borrar
+ Volume fornace_pki Removing 
+ Volume fornace_mongo-datos Removing 
+ Volume fornace_logs Removing 
+ Volume fornace_pki Removed 
+ Volume fornace_mongo-datos Removed 
+ Volume fornace_logs Removed 

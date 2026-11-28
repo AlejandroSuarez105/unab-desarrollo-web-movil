@@ -1,0 +1,5 @@
+# lineas con requestId req_ff8cf14069f6
+api-gateway          {"ts": "2026-11-27T22:34:05", "servicio": "api-gateway", "evento": "enrutado", "requestId": "req_ff8cf14069f6", "ruta": "R06", "destino": "inventory", "rutaInterna": "/products", "secreto": "services/gateway-to-inventory", "respuesta": 200}
+api-gateway          {"ts": "2026-11-27T22:34:05", "servicio": "api-gateway", "evento": "acceso", "requestId": "req_ff8cf14069f6", "verbo": "GET", "ruta": "/api/v1/products", "estado": 200, "ms": 8, "cuentaId": null}
+inventory-service    {"ts": "2026-11-27T22:34:05", "servicio": "inventory-service", "evento": "secreto_aceptado", "requestId": "req_ff8cf14069f6", "llamador": "api-gateway", "secreto": "services/gateway-to-inventory"}
+inventory-service    {"ts": "2026-11-27T22:34:05", "servicio": "inventory-service", "evento": "acceso", "requestId": "req_ff8cf14069f6", "verbo": "GET", "ruta": "/products", "estado": 200, "ms": 3, "cuentaId": null}

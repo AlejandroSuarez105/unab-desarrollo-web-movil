@@ -1,0 +1,27 @@
+{
+ "orders_db.pedidos": {
+  "id": "ped_0001",
+  "cuentaId": "cta_0001",
+  "estado": "pagado",
+  "items": [
+   {
+    "productoId": "prod_001",
+    "cantidad": 1
+   },
+   {
+    "productoId": "prod_002",
+    "cantidad": 1
+   }
+  ],
+  "total": 16980
+ },
+ "payments_db.ventas (cantidad)": 1,
+ "inventory_db.productos stock antes": {
+  "prod_001": 40,
+  "prod_002": 40
+ },
+ "stock despues": {
+  "prod_001": 39,
+  "prod_002": 39
+ }
+}

@@ -1,0 +1,65 @@
+===== Login del cliente -> 200 (requestId demo-login-4775) =====
+api-gateway        evento=enrutado ruta=R01 destino=auth rutaInterna=/auth/login secreto=services/gateway-to-auth respuesta=200
+api-gateway        evento=acceso verbo=POST ruta=/api/v1/auth/login estado=200 ms=194 cuentaId=None
+auth-service       evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-to-auth
+auth-service       evento=login_ok cuentaId=cta_0001
+auth-service       evento=acceso verbo=POST ruta=/auth/login estado=200 ms=190 cuentaId=None
+
+===== Crear pedido -> 201 (requestId demo-pedido-4775) =====
+api-gateway        evento=pide_validacion_auth destino=auth-service /internal/introspect
+api-gateway        evento=auth_responde tokenValido=True cuentaId=cta_0001 rol=cliente
+api-gateway        evento=enrutado ruta=R12 destino=orders rutaInterna=/orders secreto=services/gateway-to-orders respuesta=201
+api-gateway        evento=acceso verbo=POST ruta=/api/v1/orders estado=201 ms=33 cuentaId=cta_0001
+auth-service       evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-introspect
+auth-service       evento=db_consulta base=auth_db coleccion=sesiones encontrada=True
+auth-service       evento=token_validado pidio=api-gateway valido=True cuentaId=cta_0001 rol=cliente
+auth-service       evento=acceso verbo=POST ruta=/internal/introspect estado=200 ms=3 cuentaId=None
+clients-service    evento=secreto_aceptado llamador=orders-service secreto=services/orders-to-clients
+clients-service    evento=acceso verbo=GET ruta=/internal/clients/by-account/cta_0001 estado=200 ms=2 cuentaId=None
+inventory-service  evento=secreto_aceptado llamador=orders-service secreto=services/orders-to-inventory
+inventory-service  evento=db_actualizacion base=inventory_db coleccion=productos cambio=descuenta stock pedidoId=ped_0021 productos=1
+inventory-service  evento=acceso verbo=POST ruta=/internal/stock/reservations estado=201 ms=5 cuentaId=None
+orders-service     evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-to-orders
+orders-service     evento=db_insercion base=orders_db coleccion=pedidos pedidoId=ped_0021
+orders-service     evento=pedido_creado cuentaId=cta_0001 pedidoId=ped_0021 total=7990
+orders-service     evento=acceso verbo=POST ruta=/orders estado=201 ms=23 cuentaId=cta_0001
+
+===== Consultar pedido -> 200 (requestId demo-consulta-4775) =====
+api-gateway        evento=pide_validacion_auth destino=auth-service /internal/introspect
+api-gateway        evento=auth_responde tokenValido=True cuentaId=cta_0001 rol=cliente
+api-gateway        evento=enrutado ruta=R14 destino=orders rutaInterna=/orders/ped_0021 secreto=services/gateway-to-orders respuesta=200
+api-gateway        evento=acceso verbo=GET ruta=/api/v1/orders/ped_0021 estado=200 ms=11 cuentaId=cta_0001
+auth-service       evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-introspect
+auth-service       evento=db_consulta base=auth_db coleccion=sesiones encontrada=True
+auth-service       evento=token_validado pidio=api-gateway valido=True cuentaId=cta_0001 rol=cliente
+auth-service       evento=acceso verbo=POST ruta=/internal/introspect estado=200 ms=3 cuentaId=None
+orders-service     evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-to-orders
+orders-service     evento=db_consulta base=orders_db coleccion=pedidos pedidoId=ped_0021
+orders-service     evento=acceso verbo=GET ruta=/orders/ped_0021 estado=200 ms=1 cuentaId=cta_0001
+
+===== Cliente pide reporte de ventas -> 403 (requestId demo-sinpermiso-4775) =====
+api-gateway        evento=pide_validacion_auth destino=auth-service /internal/introspect
+api-gateway        evento=auth_responde tokenValido=True cuentaId=cta_0001 rol=cliente
+api-gateway        evento=acceso_denegado cuentaId=cta_0001 ruta=R34 rolesPermitidos=administrador,dueno
+api-gateway        evento=acceso verbo=GET ruta=/api/v1/admin/reports/sales estado=403 ms=7 cuentaId=None
+auth-service       evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-introspect
+auth-service       evento=db_consulta base=auth_db coleccion=sesiones encontrada=True
+auth-service       evento=token_validado pidio=api-gateway valido=True cuentaId=cta_0001 rol=cliente
+auth-service       evento=acceso verbo=POST ruta=/internal/introspect estado=200 ms=3 cuentaId=None
+
+===== Token inventado -> 401 (requestId demo-tokenfalso-4775) =====
+api-gateway        evento=pide_validacion_auth destino=auth-service /internal/introspect
+api-gateway        evento=auth_responde tokenValido=False
+api-gateway        evento=acceso verbo=GET ruta=/api/v1/orders estado=401 ms=7 cuentaId=None
+auth-service       evento=secreto_aceptado llamador=api-gateway secreto=services/gateway-introspect
+auth-service       evento=db_consulta base=auth_db coleccion=sesiones encontrada=False
+auth-service       evento=token_validado pidio=api-gateway valido=False
+auth-service       evento=acceso verbo=POST ruta=/internal/introspect estado=200 ms=2 cuentaId=None
+
+===== Llamada directa a orders-service sin secreto -> 401 (requestId demo-directo-4775) =====
+orders-service     evento=secreto_rechazado motivo=no trae X-Gateway-Secret
+orders-service     evento=acceso verbo=GET ruta=/orders/ped_0021 estado=401 ms=1 cuentaId=None
+
+===== Llamada directa a orders-service con secreto de otro sistema -> 401 (requestId demo-secretomalo-4775) =====
+orders-service     evento=secreto_rechazado motivo=X-Gateway-Secret no coincide con Vault
+orders-service     evento=acceso verbo=GET ruta=/orders/ped_0021 estado=401 ms=1 cuentaId=None

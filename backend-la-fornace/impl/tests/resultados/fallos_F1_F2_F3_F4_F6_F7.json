@@ -1,6 +1,6 @@
 {
  "suite": "fallos_F1_F2_F3_F4_F6_F7",
- "ejecutado": "2026-11-08T22:04:06Z",
+ "ejecutado": "2026-11-28T01:54:31Z",
  "segundos": 61.2,
  "total": 6,
  "ok": 6,
@@ -9,13 +9,13 @@
    "id": "F1",
    "descripcion": "Inventory detenido durante la creacion de pedidos: 503 controlado, sin pedidos a medias, vuelve a 201",
    "estado": "OK",
-   "observado": "{\"detenido_en_s\": 5.8, \"reiniciado_en_s\": 20.9, \"respuestas_durante_la_caida\": [[503, \"INVENTARIO_NO_DISPONIBLE\"]], \"pedidos_sin_reserva\": 0, \"segundos_hasta_el_primer_201\": 0.1}"
+   "observado": "{\"detenido_en_s\": 5.8, \"reiniciado_en_s\": 21.0, \"respuestas_durante_la_caida\": [[503, \"INVENTARIO_NO_DISPONIBLE\"]], \"pedidos_sin_reserva\": 0, \"segundos_hasta_el_primer_201\": 0.0}"
   },
   {
    "id": "F2",
    "descripcion": "Broker detenido durante un pago: pedido pagado con despachoPublicado en falso; al reiniciar la orden llega una sola vez",
    "estado": "OK",
-   "observado": "{\"estado_con_broker_caido\": \"pagado\", \"despachoPublicado_con_broker_caido\": false, \"segundos_tras_reiniciar_hasta_dispatch\": 1.0, \"ordenes_en_dispatch\": 1, \"despachoPublicado_final\": true, \"objetivo_del_plan_s\": 30}"
+   "observado": "{\"estado_con_broker_caido\": \"pagado\", \"despachoPublicado_con_broker_caido\": false, \"segundos_tras_reiniciar_hasta_dispatch\": 0.0, \"ordenes_en_dispatch\": 1, \"despachoPublicado_final\": true, \"objetivo_del_plan_s\": 30}"
   },
   {
    "id": "F3",

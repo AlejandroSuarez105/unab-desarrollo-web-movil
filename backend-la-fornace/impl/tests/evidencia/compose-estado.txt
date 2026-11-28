@@ -1,4 +1,4 @@
-$ C:\Users\Alejandro\Desktop\La-Fornace-Backend-probar-todo\La-Fornace-Backend\.venv\Scripts\python.exe scripts/compose.py estado
+$ C:\Users\Alejandro\Desktop\unab-desarrollo-web-movil\backend-la-fornace\impl\.venv\Scripts\python.exe scripts/compose.py estado
 SERVICE                 STATE     <no value>   PORTS
 api-gateway             running   healthy      127.0.0.1:8443->8000/tcp
 auth-service            running   healthy      8000/tcp

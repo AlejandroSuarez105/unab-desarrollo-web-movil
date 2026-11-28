@@ -1,0 +1,6 @@
+$ C:\Users\Alejandro\Desktop\unab-desarrollo-web-movil\backend-la-fornace\impl\.venv\Scripts\python.exe scripts/compose.py semilla
+ Image fornace-herramientas Building 
+ Image fornace-herramientas Built 
+ Container fornace-herramientas-run-318831eccb62 Creating 
+ Container fornace-herramientas-run-318831eccb62 Created 
+{"personal": 4, "clientes": 2, "productos": 12}

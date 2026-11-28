@@ -1,0 +1,15 @@
+# lineas con requestId req_99de9e60f909
+api-gateway          {"ts": "2026-11-27T22:33:56", "servicio": "api-gateway", "evento": "pide_validacion_auth", "requestId": "req_99de9e60f909", "destino": "auth-service /internal/introspect"}
+api-gateway          {"ts": "2026-11-27T22:33:56", "servicio": "api-gateway", "evento": "auth_responde", "requestId": "req_99de9e60f909", "tokenValido": true, "cuentaId": "cta_0001", "rol": "cliente"}
+api-gateway          {"ts": "2026-11-27T22:33:56", "servicio": "api-gateway", "evento": "enrutado", "requestId": "req_99de9e60f909", "ruta": "R36", "destino": "graphql", "rutaInterna": "/graphql", "secreto": "services/gateway-to-graphql", "respuesta": 200}
+api-gateway          {"ts": "2026-11-27T22:33:56", "servicio": "api-gateway", "evento": "acceso", "requestId": "req_99de9e60f909", "verbo": "POST", "ruta": "/api/v1/graphql", "estado": 200, "ms": 32, "cuentaId": "cta_0001"}
+auth-service         {"ts": "2026-11-27T22:33:56", "servicio": "auth-service", "evento": "secreto_aceptado", "requestId": "req_99de9e60f909", "llamador": "api-gateway", "secreto": "services/gateway-introspect"}
+auth-service         {"ts": "2026-11-27T22:33:56", "servicio": "auth-service", "evento": "db_consulta", "requestId": "req_99de9e60f909", "base": "auth_db", "coleccion": "sesiones", "encontrada": true}
+auth-service         {"ts": "2026-11-27T22:33:56", "servicio": "auth-service", "evento": "token_validado", "requestId": "req_99de9e60f909", "pidio": "api-gateway", "valido": true, "cuentaId": "cta_0001", "rol": "cliente"}
+auth-service         {"ts": "2026-11-27T22:33:56", "servicio": "auth-service", "evento": "acceso", "requestId": "req_99de9e60f909", "verbo": "POST", "ruta": "/internal/introspect", "estado": 200, "ms": 4, "cuentaId": null}
+graphql-gateway      {"ts":"2026-11-28T01:33:56","servicio":"graphql-gateway","evento":"llamada","requestId":"req_99de9e60f909","sistema":"orders","ruta":"/orders/ped_0001","estado":200,"ms":8}
+graphql-gateway      {"ts":"2026-11-28T01:33:56","servicio":"graphql-gateway","evento":"llamada","requestId":"req_99de9e60f909","sistema":"inventory","ruta":"/products","estado":"sin_respuesta","ms":3}
+graphql-gateway      {"ts":"2026-11-28T01:33:56","servicio":"graphql-gateway","evento":"acceso","requestId":"req_99de9e60f909","verbo":"POST","ruta":"/graphql","estado":200,"ms":13,"cuentaId":"cta_0001","operaciones":null,"costo":null}
+orders-service       {"ts": "2026-11-27T22:33:56", "servicio": "orders-service", "evento": "secreto_aceptado", "requestId": "req_99de9e60f909", "llamador": "graphql-gateway", "secreto": "services/graphql-to-orders"}
+orders-service       {"ts": "2026-11-27T22:33:56", "servicio": "orders-service", "evento": "db_consulta", "requestId": "req_99de9e60f909", "base": "orders_db", "coleccion": "pedidos", "pedidoId": "ped_0001"}
+orders-service       {"ts": "2026-11-27T22:33:56", "servicio": "orders-service", "evento": "acceso", "requestId": "req_99de9e60f909", "verbo": "GET", "ruta": "/orders/ped_0001", "estado": 200, "ms": 3, "cuentaId": "cta_0001"}

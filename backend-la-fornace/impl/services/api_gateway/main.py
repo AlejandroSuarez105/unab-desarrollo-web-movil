@@ -27,7 +27,9 @@ async def startup(app):
     # se cargan todos los secretos que el gateway usa: si Vault cae despues, sigue con estos valores hasta que venza la ventana (M6 6.10)
     from fornace.topology import lecturas
     for ruta in lecturas()['api-gateway']:
-        try: vault.get(ruta)
+        try:
+            vault.get(ruta)
+            evento(app.state.log, 'api-gateway', 'secreto_leido_de_vault', ruta=ruta)
         except Exception: evento(app.state.log, 'api-gateway', 'secreto_no_precargado', ruta=ruta)
     S['http'] = httpx.AsyncClient(verify=os.environ.get('CA_FILE') or True, limits=httpx.Limits(max_connections=200, max_keepalive_connections=50))
 
@@ -71,6 +73,7 @@ def buscar(verbo, path):
     raise AppError(404, 'NO_ENCONTRADO', 'Recurso no encontrado.')
 
 async def introspeccionar(token, rid):
+    evento(log, 'api-gateway', 'pide_validacion_auth', requestId=rid, destino='auth-service /internal/introspect')
     try:
         r = await S['http'].post(os.environ['URL_AUTH'].rstrip('/') + '/internal/introspect', json={'token': token}, timeout=3.0,
                                  headers={'X-Service-Id': 'api-gateway', 'X-Service-Secret': vault.actual(ref_par('api-gateway', 'auth-service')), 'X-Request-Id': rid})
@@ -81,7 +84,9 @@ async def introspeccionar(token, rid):
         raise AppError(503, 'AUTENTICACION_NO_DISPONIBLE', 'No pudimos verificar tu sesión. Intenta de nuevo.')
     d = r.json()
     if not d.get('active'):
+        evento(log, 'api-gateway', 'auth_responde', requestId=rid, tokenValido=False)
         raise AppError(401, 'TOKEN_INVALIDO', 'Tu sesión venció o no es válida. Inicia sesión de nuevo.')
+    evento(log, 'api-gateway', 'auth_responde', requestId=rid, tokenValido=True, cuentaId=d['cuentaId'], rol=','.join(d['roles']))
     return d
 
 @app.api_route('/api/v1/{resto:path}', methods=['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'])
@@ -116,7 +121,7 @@ async def entrada(request: Request, resto: str):
                 raise AppError(401, 'NO_AUTENTICADO', 'Debes iniciar sesión.')
             ident = await introspeccionar(auth[7:].strip(), rid)
             if not (set(r['roles']) & set(ident['roles'])):
-                evento(log, 'api-gateway', 'acceso_denegado', requestId=rid, cuentaId=ident['cuentaId'], ruta=r['id'])
+                evento(log, 'api-gateway', 'acceso_denegado', requestId=rid, cuentaId=ident['cuentaId'], ruta=r['id'], rolesPermitidos=','.join(r['roles']))
                 raise AppError(403, 'SIN_PERMISO', 'No tienes permiso para esta acción.')
             limitar('RL-USUARIO', ident['cuentaId'])
             request.state.cuenta = ident['cuentaId']
@@ -137,6 +142,7 @@ async def entrada(request: Request, resto: str):
             raise AppError(502, 'SERVICIO_NO_RESPONDE', 'El servicio tardó demasiado en responder.')
         except httpx.HTTPError:
             raise AppError(502, 'SERVICIO_NO_RESPONDE', 'El servicio no respondió correctamente.')
+        evento(log, 'api-gateway', 'enrutado', requestId=rid, ruta=r['id'], destino=sistema, rutaInterna=interna, secreto=ref_gateway(sistema), respuesta=up.status_code)
         resp = Response(content=up.content, status_code=up.status_code, media_type=up.headers.get('content-type'))
         if 'retry-after' in up.headers:
             resp.headers['Retry-After'] = up.headers['retry-after']

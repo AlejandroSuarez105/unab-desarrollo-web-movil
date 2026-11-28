@@ -24,6 +24,8 @@ Con las dos formas se usan los mismos motores reales y el mismo código.
 
 `python probar_todo.py` (desde esta carpeta, con cualquier Python 3 instalado) crea `.venv`, instala las dependencias, ejecuta la batería local (193 pruebas) y después Docker Compose (28 pruebas), y escribe `ENVIAR-RESULTADOS.zip` con los resultados, las capturas y las versiones del entorno. Opciones: `--solo-local`, `--solo-compose`, `--sin-carga`, `--instalar-infra` (descarga Vault 1.18.5 y ActiveMQ 6.2.0 a `.herramientas`). MongoDB 7 (servicio), Java 17, Node y Docker Desktop deben estar instalados; el script informa lo que falte y cómo instalarlo.
 
+Evaluación 3: `python probar_todo.py --e3=RUN01` deja el sistema en el estado inicial, corre las 20 pruebas de los recorridos críticos desde el navegador (`tests/validar_e3.py`) y escribe `ENVIAR-E3-RUN01.zip`. El expediente está en [`../evaluacion-3/`](../evaluacion-3/README.md).
+
 ## A. Docker Compose
 
 Requisitos: Docker Desktop abierto (con `docker compose`) y Python 3. No hay que instalar librerías. Internet la primera vez, para descargar las imágenes.
@@ -33,6 +35,7 @@ python scripts/compose.py up          # construye e inicia todo (la primera vez 
 python scripts/compose.py semilla     # carga datos ficticios
 python scripts/compose.py estado      # contenedores y puertos publicados
 python scripts/compose.py probar      # 28 pruebas: puertos publicados, red privada, acceso directo rechazado, usuarios de MongoDB por sistema y compra completa dentro de la red (requiere up y semilla)
+python scripts/compose.py evidencia   # llamadas de prueba y logs de cada contenedor (ver GUIA-EVIDENCIA-CONTENEDORES.md)
 python scripts/compose.py down        # detiene (con --borrar elimina también los datos)
 ```
 

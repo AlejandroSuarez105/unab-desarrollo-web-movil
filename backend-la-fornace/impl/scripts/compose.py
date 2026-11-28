@@ -6,6 +6,7 @@ Uso: python scripts/compose.py <orden>
   bandeja <correo>   muestra los correos de prueba enviados a ese correo (por ejemplo, el enlace de confirmacion)
   estado        muestra contenedores y puertos publicados
   probar        pruebas del despliegue: puertos publicados, red privada interna, acceso directo rechazado y compra completa dentro de la red privada (requiere up y semilla)
+  evidencia     hace unas llamadas de prueba y guarda los logs de cada contenedor (tests/evidencia/demo-contenedores.txt)
   logs [servicio]    registros de un servicio
   down          detiene todo (agregue --borrar para eliminar tambien los datos)
 """
@@ -62,7 +63,7 @@ def esperar_sano(seg=240):
         time.sleep(3)
     print('algunos servicios no quedaron sanos:', faltan); return False
 
-if orden in ('estado', 'logs', 'down', 'semilla', 'bandeja'):
+if orden in ('estado', 'logs', 'down', 'semilla', 'bandeja', 'evidencia'):
     preparar(silencioso=True)          # docker compose exige las variables de .env incluso para estado y down
 if orden == 'preparar':
     preparar()
@@ -79,6 +80,8 @@ elif orden == 'estado':
     run(DC + ['ps', '--format', 'table {{.Service}}\t{{.State}}\t{{.Health}}\t{{.Ports}}'])
 elif orden == 'probar':
     sys.exit(run([sys.executable, 'tests/suite_compose.py']).returncode)
+elif orden == 'evidencia':
+    sys.exit(herramienta(['python', 'tests/demo_contenedores.py']).returncode)
 elif orden == 'logs':
     run(DC + ['logs', '--tail', '100'] + resto)
 elif orden == 'down':

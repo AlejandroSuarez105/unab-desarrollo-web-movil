@@ -13,6 +13,8 @@ Este README sirve como informe del proyecto: explica cómo está hecho el backen
 
 ---
 
+> **Unidad 3:** el informe de integración y validación con evidencias está en [`evaluacion-3/`](evaluacion-3/README.md).
+
 ## Contenido
 
 1. [Resultados](#resultados)
@@ -66,6 +68,7 @@ python scripts/compose.py up        # construye y levanta todo (la primera vez t
 python scripts/compose.py semilla   # carga los datos de ejemplo
 python scripts/compose.py estado    # estado de cada contenedor
 python scripts/compose.py probar    # 28 pruebas de redes, puertos, bases y compra completa
+python scripts/compose.py evidencia # registros de cada contenedor siguiendo una misma solicitud
 python scripts/compose.py down      # detiene (down --borrar elimina también los datos)
 ```
 
@@ -87,6 +90,8 @@ python scripts/stack.py down --todo
 cd impl
 python probar_todo.py               # batería local y Docker Compose; deja ENVIAR-RESULTADOS.zip
 ```
+
+Para mostrar contenedor por contenedor (frontend, API Gateway, Auth Service, sistema de negocio y base de datos) cómo pasa una misma solicitud, con capturas del navegador y de `docker compose logs`: [`impl/GUIA-EVIDENCIA-CONTENEDORES.md`](impl/GUIA-EVIDENCIA-CONTENEDORES.md).
 
 Para probar a mano por API (registro, catálogo, pedido, pago firmado, boleta y consulta de un pedido propio y uno ajeno), los comandos `curl` están en [`impl/GUIA-DE-PRUEBA.md`](impl/GUIA-DE-PRUEBA.md).
 
@@ -300,6 +305,7 @@ Lista completa, con el efecto de cada una: [Módulo 10, sección 10.11](modulo-1
 └── impl/
     ├── README.md                instalación de las dos formas de ejecución
     ├── GUIA-DE-PRUEBA.md        recorrido por API con curl
+    ├── GUIA-EVIDENCIA-CONTENEDORES.md   registros por contenedor con un mismo requestId
     ├── docker-compose.yml       despliegue con redes pública y privada
     ├── Dockerfile.*             imágenes de servicios, broker, frontend y herramientas
     ├── probar_todo.py           todas las pruebas con un comando

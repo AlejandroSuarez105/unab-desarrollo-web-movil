@@ -7,6 +7,7 @@ Uso (desde la carpeta que contiene este archivo):
     python probar_todo.py --solo-compose     # solo Docker Compose
     python probar_todo.py --sin-carga        # la bateria local sin carga ni caidas (mucho mas corta)
     python probar_todo.py --instalar-infra   # descarga Vault 1.18.5 y ActiveMQ 6.2.0 a .herramientas si no los encuentra
+    python probar_todo.py --e3=RUN01         # Evaluacion 3: deja el sistema en el estado inicial y corre tests/validar_e3.py (zip ENVIAR-E3-RUN01.zip)
 
 Que hace:
   1. Crea .venv e instala las dependencias (una sola vez) y se vuelve a ejecutar con ese Python.
@@ -275,6 +276,37 @@ def correr_compose():
     ESTADO['compose'] = 'terminado' if c == 0 else f'terminado con codigo {c}'
     ejecutar([py, 'scripts/compose.py', 'down'], log=SALIDA / 'compose-down-final.txt', mostrar=False)
 
+def correr_e3(run):
+    """Evaluacion 3: estado inicial controlado (datos borrados, semilla nueva) y pruebas de los recorridos criticos desde el navegador."""
+    paso(f'EVALUACION 3: {run}')
+    faltan, extra = comprobar_local()
+    if faltan:
+        for f in faltan: aviso(f)
+        sys.exit(1)
+    for k, v in extra.items(): info(f'{k} = {v}')
+    if puertos_ocupados(): ejecutar([sys.executable, 'scripts/compose.py', 'down'], mostrar=False)      # Docker usa los mismos puertos
+    extra['RL_FACTOR'] = 50          # mismos limites del gateway que la bateria funcional: el script inicia sesion muchas veces seguidas
+    ejecutar([sys.executable, 'scripts/stack.py', 'down', '--todo'], env=extra, mostrar=False)
+    shutil.rmtree(RAIZ / '.run' / 'logs', ignore_errors=True)
+    (RAIZ / '.run' / 'credenciales-demo.json').unlink(missing_ok=True)
+    c, _ = ejecutar([sys.executable, 'scripts/stack.py', 'up'], env=extra)
+    if c: aviso('el sistema no levanto'); sys.exit(1)
+    ejecutar([sys.executable, 'scripts/seed.py'], env=extra)
+    carpeta = RAIZ.parent / 'evaluacion-3' / 'evidencias' / run
+    shutil.rmtree(carpeta, ignore_errors=True)
+    c, _ = ejecutar([sys.executable, 'tests/validar_e3.py', run], env=extra, log=SALIDA / f'e3-{run}.txt')
+    ejecutar([sys.executable, 'scripts/stack.py', 'down', '--todo'], env=extra, mostrar=False)
+    zip_ = RAIZ / f'ENVIAR-E3-{run}.zip'
+    with zipfile.ZipFile(zip_, 'w', zipfile.ZIP_DEFLATED) as z:
+        for f in sorted(carpeta.rglob('*')):
+            if f.is_file(): z.write(f, f.relative_to(RAIZ.parent).as_posix())
+        z.write(SALIDA / f'e3-{run}.txt', f'evaluacion-3/evidencias/{run}/salida-consola.txt')
+    paso('LISTO')
+    info(f'Envie este archivo: {zip_}')
+    sys.exit(0)
+
+E3 = next((a.split('=', 1)[1] for a in ARGS if a.startswith('--e3=')), None)
+if E3: correr_e3(E3)
 if not SOLO_COMPOSE: correr_local()
 if not SOLO_LOCAL: correr_compose()
 

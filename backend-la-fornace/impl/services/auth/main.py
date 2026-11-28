@@ -145,11 +145,15 @@ async def introspect(request: Request, ctx: Ctx = Depends(guard.dep(gateway=Fals
     db = S['db']
     h = sha(t)
     s = await db.sesiones.find_one({'hash': h, 'activa': True})
+    evento(log, 'auth-service', 'db_consulta', requestId=ctx.rid, base='auth_db', coleccion='sesiones', encontrada=s is not None)
     if not s or s['expiraEn'] <= ahora():
+        evento(log, 'auth-service', 'token_validado', requestId=ctx.rid, pidio=ctx.servicio, valido=False)
         return {'active': False}
     c = await db.cuentas.find_one({'id': s['cuentaId']})
     if not c or c['estado'] != 'activo':
+        evento(log, 'auth-service', 'token_validado', requestId=ctx.rid, pidio=ctx.servicio, valido=False)
         return {'active': False}
+    evento(log, 'auth-service', 'token_validado', requestId=ctx.rid, pidio=ctx.servicio, valido=True, cuentaId=c['id'], rol=c['rol'])
     return {'active': True, 'cuentaId': c['id'], 'correo': c['correo'], 'roles': [c['rol']], 'sesionId': h}
 
 # ---------------- S04 verify-email ----------------

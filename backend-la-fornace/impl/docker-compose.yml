@@ -163,6 +163,7 @@ services:
       - { type: volume, source: pki, target: /run/pki, read_only: true, volume: { subpath: herramientas } }
       - ./.run:/salida
       - ./tests/resultados:/app/tests/resultados
+      - ./tests/evidencia:/app/tests/evidencia
       - logs:/logs:ro
     networks: [privada]
 

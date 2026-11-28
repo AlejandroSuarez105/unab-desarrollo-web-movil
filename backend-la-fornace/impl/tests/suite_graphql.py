@@ -20,7 +20,7 @@ def codigos(r):
     except Exception: return []
 
 def conteo(rid, archivo, texto):
-    return sum(1 for f, l in lineas_log(rid) if f.startswith(archivo) and texto in l)
+    return sum(1 for f, l in lineas_log(rid) if f.startswith(archivo) and '"evento": "acceso"' in l and texto in l)   # solo las solicitudes recibidas
 
 # T-GQL-01 / 02
 rid = f'req-gql01-{random.randint(10**5, 10**6)}'
@@ -30,7 +30,7 @@ arch = sorted({f for f, _ in logs})
 S.caso('T-GQL-01', 'Agregacion autorizada: pedido con el producto vigente en cada item; mismo requestId en los registros de los tres sistemas',
        r.status_code == 200 and d['id'] == ped and all(i['producto'] and i['producto']['id'] == i['productoId'] for i in d['items']) and {'graphql-gateway.log', 'orders-service.log', 'inventory-service.log'} <= set(arch),
        f'{r.status_code}, {len(d["items"])} items con producto; registros con el requestId en {arch}')
-llamadas_inv = sum(1 for f, l in logs if f.startswith('inventory-service') and '/products' in l)
+llamadas_inv = sum(1 for f, l in logs if f.startswith('inventory-service') and '"evento": "acceso"' in l and '/products' in l)
 S.caso('T-GQL-02', 'Una sola llamada a inventory (GET /products?ids=) para los 2 items', llamadas_inv == 1, f'llamadas a inventory con el requestId = {llamadas_inv}')
 
 # T-GQL-03 / 04 (servicios detenidos)

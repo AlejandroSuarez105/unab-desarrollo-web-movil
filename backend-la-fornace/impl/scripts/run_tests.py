@@ -33,7 +33,7 @@ paso('Datos de ejemplo (ficticios)')
 assert correr([PY, 'scripts/seed.py'], BASE) == 0
 
 codigos = {}
-for nombre, archivo in (('seguridad', 'suite_seguridad.py'), ('negocio', 'suite_negocio.py'), ('graphql', 'suite_graphql.py'), ('e2e_frontend', 'e2e_frontend.py'), ('gateway', 'suite_gateway.py'), ('demo', 'demo_flujos.py'), ('retencion', 'suite_retencion.py')):
+for nombre, archivo in (('seguridad', 'suite_seguridad.py'), ('negocio', 'suite_negocio.py'), ('graphql', 'suite_graphql.py'), ('e2e_frontend', 'e2e_frontend.py'), ('gateway', 'suite_gateway.py'), ('demo', 'demo_flujos.py'), ('contenedores', 'demo_contenedores.py'), ('retencion', 'suite_retencion.py')):
     paso(f'Suite {nombre}')
     codigos[nombre] = correr([PY, archivo], BASE / 'tests', RL_FACTOR=50)
 

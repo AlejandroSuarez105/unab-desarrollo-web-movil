@@ -227,6 +227,7 @@ async def crear_pedido(ctx, items, dire):
     except Exception:
         await liberar_stock({'id': pid}, ctx.rid)
         raise AppError(500, 'ERROR_INTERNO', 'Error interno.')
+    evento(log, 'orders-service', 'db_insercion', requestId=ctx.rid, base='orders_db', coleccion='pedidos', pedidoId=pid)
     evento(log, 'orders-service', 'pedido_creado', requestId=ctx.rid, cuentaId=ctx.cuenta, pedidoId=pid, total=total)
     return doc
 
@@ -254,6 +255,7 @@ async def propio_o_personal(pid, ctx):
 @app.get('/orders/{pid}')
 async def s14(pid: str, ctx: Ctx = LECTURA):
     p, personal = await propio_o_personal(pid, ctx)
+    evento(log, 'orders-service', 'db_consulta', requestId=ctx.rid, base='orders_db', coleccion='pedidos', pedidoId=pid)
     return detalle(p, personal)
 
 # ---------------- anulacion ----------------

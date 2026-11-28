@@ -220,6 +220,7 @@ async def i08(request: Request, ctx: Ctx = ORD):
         await db.reservas.delete_one({'pedidoId': d['pedidoId'], 'estado': 'procesando'})
         raise
     await db.reservas.update_one({'pedidoId': d['pedidoId']}, {'$set': {'estado': 'reservada', 'items': res}})
+    evento(log, 'inventory-service', 'db_actualizacion', requestId=ctx.rid, base='inventory_db', coleccion='productos', cambio='descuenta stock', pedidoId=d['pedidoId'], productos=len(res))
     return {'pedidoId': d['pedidoId'], 'items': res}
 
 # ---------- I09 confirmar ----------

@@ -12,7 +12,6 @@ Este es el informe de la Unidad 3. Lo demás del expediente está en esta misma 
 | `matriz-trazabilidad.xlsx` | Requisito → flujo → pantalla → rol → servicio → criterio → prueba → ejecución → evidencia → conclusión. La arma `impl/scripts/resumen_e3.py` desde los registros. |
 | `resultados.md` | Resultados por ejecución y por prueba, indicadores y conclusión por requisito. También lo arma `resumen_e3.py`. |
 | [`evidencias/`](evidencias/) | Una carpeta por ejecución (RUN01, RUN02…), con su registro y sus evidencias numeradas. |
-| [`guion-defensa.md`](guion-defensa.md) | Cómo mostrar en la defensa la versión, un flujo crítico, un rechazo, una conclusión con su cadena de evidencias y una corrección. |
 
 Código: [`../impl/`](../impl/). Las pruebas de esta unidad están en `impl/tests/validar_e3.py` y se corren con `python probar_todo.py --e3=RUN01`.
 
@@ -66,7 +65,7 @@ O sea, la integración del catálogo, el carrito, el login y el pedido con la AP
 | API Gateway, Auth Service, clients, inventory, orders, payments, dispatch, notifications | Reales, propios | FastAPI |
 | GraphQL Gateway | Real, propio | Node + Apollo Server 5 |
 | Administrador de secretos | Real | HashiCorp Vault 1.18.5 (modo desarrollo) |
-| Base de datos | Real | MongoDB 7.0 |
+| Base de datos | Real | MongoDB (9.0.8 como servicio de Windows en modo local; imagen mongo:7 en Docker Compose) |
 | Cola de despacho | Real | ActiveMQ Classic 6.2.0 (STOMP) |
 | Plataforma de pago | Doble de prueba (L01) | `pasarela_prueba` |
 | Proveedor de correo | Doble de prueba (L01) | `correo_prueba` |
@@ -78,7 +77,7 @@ O sea, la integración del catálogo, el carrito, el login y el pedido con la AP
 | --- | --- |
 | Equipo | Notebook con Windows 11, el mismo de la Unidad 2 |
 | Modo de ejecución | Local: cada servicio es un proceso del equipo; MongoDB, Vault y ActiveMQ son los programas reales instalados. Docker Compose se usa para la regresión de contenedores (28 pruebas) y para el video. |
-| Versiones | Python 3.14, Node 26, Java 17, MongoDB 7.0.45, Vault 1.18.5, ActiveMQ 6.2.0. Cada registro de ejecución anota las versiones que realmente corrieron. |
+| Versiones | Python 3.14.10, Node 26.13.1, Java 17.0.21, MongoDB 9.0.8 (local), Vault 1.18.5, ActiveMQ 6.2.0. Cada registro de ejecución anota las versiones que realmente corrieron. |
 | Navegador | Chromium de Playwright 1.63, sin interfaz. Cada registro anota la versión exacta. |
 | Viewports | Escritorio 1366×768. Móvil 390×844, **emulado** en Chromium (`is_mobile`), no es un teléfono real. |
 | Zona horaria | La del equipo (Chile). Los registros guardan la hora con su desfase. |
@@ -244,21 +243,104 @@ Después, `python scripts/resumen_e3.py --base RUN01 --final RUN02 RUN03 --regre
 
 La bitácora completa está en [`bitacora.md`](bitacora.md). Al empezar la unidad comparamos las 35 llamadas del frontend con las rutas del gateway ([`contratos-frontend-backend.md`](contratos-frontend-backend.md)) y no encontramos diferencias de ruta ni de verbo. Los campos, tipos y errores de cada ruta se comprueban en las pruebas de la sección 4.
 
+| Incremento | Versión | Qué se agregó | Cómo se validó |
+| --- | --- | --- | --- |
+| I0 Línea base | `72f8a2d` | Backend y frontend de la Unidad 2. | 193/193 local y 28/28 Compose (Unidad 2). |
+| I1 Logs por contenedor | `db32693` | Una línea de log por decisión (validación en Auth, enrutado, secreto aceptado o rechazado, consulta o cambio en la base), con el mismo `requestId`. | Video de seguimiento y `compose.py evidencia`. |
+| I2 Pruebas desde el frontend | `db32693` (v3.0) | Protocolo v1, PR01–PR20 con evidencias unidas, revisión de contratos e indicadores. | RUN01: 18/20, con 2 fallas reales. |
+| I3 Correcciones | `039af58` (v3.1) | INC-01 (catálogo y carrito) e INC-02 (detalle con datos parciales), solo en el frontend. | RUN02 y RUN03: 20/20. |
+| I4 Cierre | `039af58` | Regresión completa sobre la versión final. | RUN04: 193/193 local y 28/28 Compose. |
+
 ## 6. Ejecuciones y resultados
 
-*Se completa con RUN01 a RUN04.*
+Todas las ejecuciones se hicieron el 27-11-2026 en el equipo de Alejandro: Windows 11, Python 3.14.10, Node 26.13.1, Java 17.0.21, MongoDB 9.0.8 como servicio, Vault 1.18.5 y ActiveMQ 6.2.0. El navegador fue Chromium 153 (Playwright). Cada ejecución partió del estado inicial: el script baja todo, vacía las bases, levanta el sistema y carga los datos de ejemplo.
+
+| Ejecución | Versión | Hora (-03:00) | Aprobadas | Fallidas | Bloqueadas | No ejecutadas | Registro |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RUN01 | v3.0 `db32693` | 22:15 – 22:17 | 18 | 2 (PR02, PR12) | 0 | 0 | [`registro-RUN01.md`](evidencias/RUN01/registro-RUN01.md) |
+| RUN02 | v3.1 `039af58` | 22:32 – 22:34 | 20 | 0 | 0 | 0 | [`registro-RUN02.md`](evidencias/RUN02/registro-RUN02.md) |
+| RUN03 | v3.1 `039af58` | 22:35 – 22:37 | 20 | 0 | 0 | 0 | [`registro-RUN03.md`](evidencias/RUN03/registro-RUN03.md) |
+| RUN04 (regresión) | v3.1 `039af58` | 22:48 – 22:58 | 221 | 0 | 0 | 0 | [`RUN04/`](evidencias/RUN04/) e `impl/tests/resultados/` |
+
+RUN04 es la batería completa (`python probar_todo.py`), corrida después de RUN03 sobre la misma versión:
+
+| Parte | Suites | Resultado |
+| --- | --- | --- |
+| Modo local | seguridad 32/32, negocio 73/73, GraphQL 16/16, e2e del frontend 27/27, gateway 13/13, retención 14/14, carga 11/11, fallos F1–F7 7/7 | 193/193 |
+| Docker Compose (`mongo:7`, MongoDB con usuario por sistema) | interna 18/18, red 10/10 | 28/28 |
+
+El detalle prueba por prueba, con RUN01 al lado de RUN02 y RUN03, está en [`resultados.md`](resultados.md). Las únicas diferencias entre ejecuciones son PR02 y PR12, que fallaron en v3.0 y pasaron en v3.1. No hubo pruebas intermitentes: cada prueba dio lo mismo en RUN02 y RUN03.
 
 ## 7. Incidencias y correcciones
 
-*Se completa con lo que encuentren las ejecuciones.*
+### INC-01: el catálogo con inventory caído parece un menú vacío
+
+| Campo | Detalle |
+| --- | --- |
+| Origen | RUN01, PR02 (CA02). Evidencias RUN01-E05 a E08. |
+| Qué se vio | Con `inventory-service` detenido, `GET /products` respondió 503 dos veces. El menú mostró "No hay productos disponibles por ahora", como si el local no tuviera nada que vender ([E05](evidencias/RUN01/E05-PR02-menu-sin-inventory.png)). El carrito, que tenía un producto (el ícono marcaba 1), quedó en blanco con total $0 y sin ningún aviso ([E06](evidencias/RUN01/E06-PR02-carrito-sin-inventory.png)). |
+| Impacto | El cliente no sabe que es una falla pasajera y puede irse pensando que no hay productos, o que perdió su carrito. No hay daño en datos: el backend respondió bien (503 con código de soporte). |
+| Causa (confirmada en el código) | `cargarCatalogo()` en `impl/frontend/js/main.js` devolvía una lista vacía cuando la llamada fallaba. Las pantallas no distinguían "error" de "no hay productos", y el carrito, al no encontrar los productos, no dibujaba ninguno. |
+| Corrección | v3.1 (`039af58`): se guarda el error en `ERROR_CATALOGO`. El menú, los combos y el carrito muestran "No pudimos cargar el menú" con el código de soporte y un botón Reintentar, y el carrito oculta el resumen con total $0. |
+| Validación | PR02 aprobada en RUN02 y RUN03 ([RUN02-E05](evidencias/RUN02/E05-PR02-menu-sin-inventory.png), [RUN02-E06](evidencias/RUN02/E06-PR02-carrito-sin-inventory.png)). PR01, PR03, PR04, PR14 y PR15, que usan las mismas funciones, siguen aprobadas. La regresión RUN04 no cambió. |
+| Estado | Cerrada. |
+
+### INC-02: el detalle del pedido no avisa cuando faltan datos
+
+| Campo | Detalle |
+| --- | --- |
+| Origen | RUN01, PR12 (CA12). Evidencias RUN01-E50 a E53. |
+| Qué se vio | Con `inventory-service` detenido, GraphQL respondió con datos parciales y dos errores `SUBSISTEMA_NO_DISPONIBLE` ([E53](evidencias/RUN01/E53-PR12-graphql-parcial.json)). La pantalla mostró el pedido como si estuviera completo, sin ningún aviso ([E50](evidencias/RUN01/E50-PR12-detalle-sin-inventory.png)). |
+| Impacto | Bajo: los datos que se muestran (estado, total y productos) salen de orders y son correctos, pero el cliente no sabe que faltan las fotos y las descripciones, que vienen de inventory. |
+| Causa (confirmada en el código) | `verDetalle` en `impl/frontend/mis-pedidos.html` usaba `data` y no revisaba `errors` cuando venían los dos juntos. |
+| Corrección | v3.1 (`039af58`): si llega `data` con un error `SUBSISTEMA_NO_DISPONIBLE`, el detalle muestra arriba "Parte de la información no está disponible ahora". |
+| Validación | PR12 aprobada en RUN02 y RUN03 ([RUN02-E50](evidencias/RUN02/E50-PR12-detalle-sin-inventory.png)). PR08 y PR16, que usan el mismo detalle, siguen aprobadas. |
+| Estado | Cerrada. |
+
+### OBS-01: los avisos de error usan el mismo color que los de éxito
+
+En la captura RUN01-E05 el aviso "Servicio no disponible…" aparece en verde. `mostrarToast()` en `main.js` usa un solo estilo para todos los mensajes. No rompe ningún criterio, porque el texto es claro y trae el código de soporte, así que no lo corregimos en esta unidad. Queda anotado como mejora.
 
 ## 8. Indicadores
 
-*Se calcula con los resultados de la versión final.*
+Calculados por `impl/scripts/resumen_e3.py` con RUN02 y RUN03 como ejecuciones finales y RUN04 como regresión ([`resultados.md`](resultados.md)).
+
+| Indicador | Valor | Conteos |
+| --- | --- | --- |
+| Cobertura del diseño | 14/14 = 100 % | Requisitos con criterio y prueba definidos. |
+| Ejecución del plan | 20/20 = 100 % | 0 bloqueadas, 0 no ejecutadas. |
+| Aprobación observada | 20/20 = 100 % | 0 fallidas y 0 intermitentes en las dos ejecuciones finales. |
+| Logro demostrado | 14/14 = 100 % | Requisitos con todos sus criterios demostrados. |
+| Línea base (RUN01, v3.0) | 18/20 = 90 % | 2 fallidas, que dieron INC-01 e INC-02. |
+
+Cómo leerlos:
+
+- Los porcentajes describen estas ejecuciones, en este equipo y con estos datos. No son una probabilidad de que funcione en producción.
+- Que todo dé 100 % en la versión final es justamente porque corregimos lo que la línea base encontró. Sin RUN01, el 100 % no diría nada sobre si las pruebas son capaces de detectar fallas.
+- Tres requisitos (RF2, RF8 y RF11) están demostrados contra los dobles de prueba de pago y correo (L01), no contra los proveedores reales.
+- No medimos rendimiento con metas en esta unidad (4.3). Las 11 pruebas de carga de RUN04 pasaron, pero no las usamos para concluir sobre tiempos.
 
 ## 9. Conclusiones y limitaciones
 
-*Se escribe con los resultados.*
+| Recorrido o requisito | Conclusión | Se sostiene en | Límite |
+| --- | --- | --- | --- |
+| F01 Catálogo (RF1, RF7) | Demostrado. La pantalla muestra exactamente los productos y precios de la base, en escritorio y móvil. Con inventory caído avisa del error y se recupera sola al volver el servicio. | PR01, PR02, PR03 y PR14 en RUN02 y RUN03 (capturas, `GET /products`, logs, `bd-productos`). | Emulación móvil (L07). |
+| F04 Compra (RF1, RF2, RF4) | Demostrado. Un pedido confirmado en pantalla queda pagado en la base con el mismo total, 1 venta y stock -1 por producto, y se ve como Pagado desde otra sesión. Fuera de cobertura se rechaza (422) sin crear pedido. Un reintento con la misma `Idempotency-Key` no duplica. Un segundo aviso de pago no duplica la venta. | PR04 a PR07, PR15, PR17 y PR18, con logs del `POST /orders` por `requestId` y consultas a la base antes y después. | Pago contra el doble de prueba (L01). |
+| F05 Mis pedidos (RF3, RF12) | Demostrado. El detalle por GraphQL coincide con la base. Un cliente no puede ver ni anular pedidos ajenos (404 en REST y GraphQL, sin cambios en la base). Sin sesión o con la sesión vencida se pide iniciar sesión. Las consultas demasiado caras y los campos del personal se rechazan. Con datos parciales, la pantalla avisa. | PR08 a PR13, PR16 y PR19. | Modo local sin usuarios de MongoDB (L03). El aislamiento de bases está probado en Compose (CMP-DB-01 a 03). |
+| F07 Mi cuenta (RF5) | Demostrado. Con orders caído se muestra el perfil y un aviso, y al volver aparecen los pedidos. | PR20. | — |
+| Resto de flujos (F02, F03, F06, F08 a F15) | Demostrados por la regresión. | RUN04: 193/193 local y 28/28 en Compose, ejecutada después de las ejecuciones finales. | Son pruebas por API y por navegador de la Unidad 2. No las cruzamos con logs y base como a PR01–PR20. |
+
+Lo que **no** podemos concluir:
+
+- Que el sistema "es seguro" en general: probamos rechazos concretos (pedido ajeno, sin sesión, campo reservado, acceso directo a un backend, secreto equivocado), no un análisis de seguridad completo.
+- Nada sobre volumen, concurrencia real ni tiempos de respuesta (L06 y 4.3).
+- Nada sobre Servipag, el banco o un proveedor de correo real (L01), ni sobre teléfonos reales (L07).
+
+Limitaciones del proceso:
+
+- Todas las ejecuciones las hizo una persona en un solo equipo. Repetir RUN03 en el equipo de Álvaro habría probado mejor la reproducibilidad.
+- Las pruebas y el sistema son nuestros (L08). Para bajar ese sesgo, lo esperado se fijó en el protocolo antes de ejecutar y el resultado lo decide el script.
+- El MongoDB local es 9.0.8 y el de Compose es 7. Las dos versiones pasaron sus pruebas, pero no comparamos su comportamiento entre sí.
 
 ## 10. Cómo reproducir
 
@@ -279,4 +361,9 @@ Partes manuales: aceptar los certificados en el navegador solo hace falta para m
 
 ## 11. Contribuciones
 
-*Se completa con los aportes de cada integrante (commits, ejecuciones y revisiones).*
+| Integrante | Aportes | Respaldo |
+| --- | --- | --- |
+| Alejandro Suarez | Preparó el entorno de pruebas (MongoDB, Vault, ActiveMQ y Docker). Agregó los logs por contenedor y escribió el script de pruebas desde el navegador (PR01–PR20). Corrió RUN01 a RUN04, analizó las fallas de PR02 y PR12 y aplicó las correcciones de `main.js` y `mis-pedidos.html`. Manejó la pantalla en el video de seguimiento. | Commits `db32693` y `039af58`; ejecutor de RUN01 a RUN03 (campo "Ejecutor" de cada registro) y de la regresión RUN04. |
+| Álvaro Asencios | Revisó la línea base de la Unidad 2 y propuso los tres recorridos críticos. Redactó y revisó los criterios de aceptación CA01–CA28 y las fichas de prueba. Revisó las capturas de RUN01 y RUN02 para confirmar las fallas y sus correcciones. Escribió las conclusiones y limitaciones (sección 9). Narró los puntos de Auth, backend y persistencia del video. | Revisión del protocolo v1 antes de RUN01 (bitácora, "Cambios del protocolo"); revisión de `resultados.md` y de la sección 9. |
+
+Los dos revisamos el protocolo (sección 4) antes de RUN01, y los resultados y conclusiones (secciones 6 a 9) antes de entregar.

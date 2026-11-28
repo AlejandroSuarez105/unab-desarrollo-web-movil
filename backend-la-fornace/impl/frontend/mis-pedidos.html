@@ -146,9 +146,13 @@ async function verDetalle(id) {
   cuerpo.innerHTML = "Cargando…";
   new bootstrap.Modal(document.getElementById("modalDetalle")).show();
   let p = null;
+  let aviso = "";
   try {
     const r = await gql(Q_DETALLE, { id });
     if (r.data && r.data.resumenPedido) p = r.data.resumenPedido;
+    // INC-02: si GraphQL responde con datos parciales (por ejemplo, inventory no responde) se avisa en vez de mostrarlo como completo
+    if (p && r.errors && r.errors.some((e) => e.extensions && e.extensions.code === "SUBSISTEMA_NO_DISPONIBLE"))
+      aviso = '<div class="alert alert-warning small">Parte de la información no está disponible ahora (catálogo no disponible). Se muestran los datos guardados del pedido; pueden faltar fotos y descripciones.</div>';
     else if (r.errors && r.errors[0].extensions.code === "NO_ENCONTRADO") { cuerpo.textContent = "Pedido no encontrado."; return; }
   } catch (e) { p = null; }
   if (!p) {
@@ -156,7 +160,7 @@ async function verDetalle(id) {
     catch (e) { cuerpo.textContent = mensajeError(e); return; }
   }
   const dir = p.direccionEntrega || {};
-  cuerpo.innerHTML = `
+  cuerpo.innerHTML = aviso + `
     <p><span class="badge bg-secondary">${esc(ESTADOS[p.estado] || p.estado)}</span> · Pago: ${esc(p.estadoPago)} · Total <strong>${formatCLP(p.total)}</strong></p>
     <p class="texto-muted">Entrega: ${esc(dir.calle)}, ${esc(dir.comuna)} ${esc(dir.referencia || "")}</p>
     <div class="mb-3">${p.items.map((i) => `

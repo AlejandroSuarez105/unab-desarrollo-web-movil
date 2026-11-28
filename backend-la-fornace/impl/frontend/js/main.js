@@ -82,15 +82,22 @@ function mostrarToast(mensaje) {
 
 /* ---------------- Catalogo (S06) ---------------- */
 let CATALOGO = null;
+let ERROR_CATALOGO = null;   // INC-01: si el catalogo no carga se muestra el error, no un menu vacio
 async function cargarCatalogo() {
   if (CATALOGO) return CATALOGO;
   try {
     CATALOGO = await api("GET", "/products?limit=100", undefined, { anonimo: true });
+    ERROR_CATALOGO = null;
+    return CATALOGO;
   } catch (e) {
-    CATALOGO = [];
-    mostrarToast(mensajeError(e));
+    ERROR_CATALOGO = mensajeError(e);   // no se guarda CATALOGO: al reintentar se vuelve a consultar
+    return [];
   }
-  return CATALOGO;
+}
+
+function mostrarErrorCatalogo(contenedor) {
+  contenedor.innerHTML = `<div class="col-12"><div class="alert alert-danger" role="alert">No pudimos cargar el menú. ${esc(ERROR_CATALOGO)}
+    <button class="btn btn-sm btn-fornace ms-2" onclick="location.reload()">Reintentar</button></div></div>`;
 }
 
 function etiquetaCategoria(cat) {
@@ -103,6 +110,7 @@ async function renderProductos(contenedorId, categoriaFiltro = "todas", filtro =
   if (!contenedor) return;
   let lista = (await cargarCatalogo()).filter((p) => p.categoria !== "combo");
   if (categoriaFiltro !== "todas") lista = (await cargarCatalogo()).filter((p) => p.categoria === categoriaFiltro);
+  if (ERROR_CATALOGO) { mostrarErrorCatalogo(contenedor); return; }
   if (filtro) lista = lista.filter(filtro);
   if (lista.length === 0) { contenedor.innerHTML = '<p class="texto-muted">No hay productos disponibles por ahora.</p>'; return; }
   contenedor.innerHTML = lista.map((p) => `
@@ -127,6 +135,7 @@ async function renderCombos(contenedorId) {
   const contenedor = document.getElementById(contenedorId);
   if (!contenedor) return;
   const combos = (await cargarCatalogo()).filter((p) => p.categoria === "combo");
+  if (ERROR_CATALOGO) { mostrarErrorCatalogo(contenedor); return; }
   contenedor.innerHTML = combos.map((c) => `
     <div class="col-12 col-sm-6 col-lg-3">
       <div class="card-combo">
@@ -158,6 +167,7 @@ async function renderCarrito() {
   if (vacio) vacio.classList.add("d-none");
   if (resumen) resumen.classList.remove("d-none");
   const cat = await cargarCatalogo();
+  if (ERROR_CATALOGO) { mostrarErrorCatalogo(contenedor); if (resumen) resumen.classList.add("d-none"); return; }   // INC-01: sin catalogo no se muestra un total de $0
   let subtotal = 0;
   contenedor.innerHTML = carrito.map((item) => {
     const p = cat.find((x) => x.id === item.id);

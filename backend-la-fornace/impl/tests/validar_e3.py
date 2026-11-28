@@ -7,7 +7,7 @@ Lo normal es usar: python probar_todo.py --e3=RUN01 (deja el sistema en el estad
 Por cada prueba se guarda: captura de pantalla, las solicitudes que hizo el navegador con su respuesta (metodo, URL, estado, X-Request-Id
 y cuerpo recortado; sin cabeceras de sesion y sin el cuerpo de /auth, que lleva claves y tokens), las lineas de log del backend con el
 mismo requestId y una consulta a MongoDB para comprobar el efecto sobre los datos.
-Todo queda en evaluacion-3/evidencias/<RUN>/ con un registro-<RUN>.md y registro-<RUN>.json."""
+Todo queda en informe-evaluacion-3/evidencias/<RUN>/ con un registro-<RUN>.md y registro-<RUN>.json."""
 import sys, os, re, json, time, platform, subprocess, pathlib, datetime
 import pymongo
 from playwright.sync_api import sync_playwright
@@ -17,7 +17,7 @@ from h import *
 RUN_ID = sys.argv[1] if len(sys.argv) > 1 else 'RUN00'
 FRONT = 'http://127.0.0.1:8080'
 IMPL = pathlib.Path(__file__).resolve().parents[1]
-CARPETA = IMPL.parent / 'evaluacion-3' / 'evidencias' / RUN_ID
+CARPETA = IMPL.parent / 'informe-evaluacion-3' / 'evidencias' / RUN_ID
 CARPETA.mkdir(parents=True, exist_ok=True)
 db = pymongo.MongoClient('mongodb://127.0.0.1:27017', serverSelectionTimeoutMS=4000)
 ESCRITORIO = {'width': 1366, 'height': 768}

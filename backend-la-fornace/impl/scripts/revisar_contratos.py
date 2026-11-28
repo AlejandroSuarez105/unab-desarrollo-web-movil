@@ -1,5 +1,5 @@
 """Compara las llamadas que hace el frontend con las rutas que publica el API Gateway (common/fornace/routes.json).
-Uso: python scripts/revisar_contratos.py      -> escribe ../evaluacion-3/contratos-frontend-backend.md"""
+Uso: python scripts/revisar_contratos.py      -> escribe ../informe-evaluacion-3/contratos-frontend-backend.md"""
 import re, json, pathlib
 
 IMPL = pathlib.Path(__file__).resolve().parents[1]
@@ -42,7 +42,7 @@ md += ['## Campos, tipos y errores', '', 'Esto lo revisamos a mano, leyendo lo q
        '| Iniciar pago (S20) | `urlPago` | `pagoId`, `estado`, `urlPago`, `expiraEn` | PR04, PR18 |',
        '| Detalle por GraphQL | `data.resumenPedido` y `errors[].extensions.code` | Esquema de `services/graphql_gateway/schema.js`; códigos `NO_ENCONTRADO`, `SUBSISTEMA_NO_DISPONIBLE`, `LIMITE_COSTO`, `CAMPO_NO_AUTORIZADO` | PR08, PR09, PR12, PR13, PR19 |',
        '| Sesión vencida | Con 401 borra el token y avisa | El gateway responde 401 `TOKEN_INVALIDO` | PR10 |', '']
-destino = IMPL.parent / 'evaluacion-3' / 'contratos-frontend-backend.md'
+destino = IMPL.parent / 'informe-evaluacion-3' / 'contratos-frontend-backend.md'
 destino.parent.mkdir(exist_ok=True)
 destino.write_text('\n'.join(md), encoding='utf-8')
 print(f'{len(llamadas)} llamadas, {len(faltan)} sin ruta -> {destino}')

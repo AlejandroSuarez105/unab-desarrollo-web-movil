@@ -135,7 +135,7 @@ sequenceDiagram
     Y->>O: confirma el pago, y orders publica la orden en la cola de despacho
 ```
 
-El diagrama completo de componentes es el [10.1 de la Unidad 2](../diagramas/diagrama-10-1-implementacion.png).
+El diagrama completo de componentes es el [10.1 de la Unidad 2](../informe-evaluacion-2/diagramas/diagrama-10-1-implementacion.png).
 
 ## 3. Inventario de flujos
 

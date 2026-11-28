@@ -582,11 +582,11 @@ Las pruebas CMP-DB comprueban que, en Compose, MongoDB corre con autenticación 
 
 Esto es el mismo comportamiento que miden por API F2 (broker detenido: pedido `pagado` con `despachoPublicado` en falso, y la orden llega al reiniciar) y F3 (dispatch reiniciado con mensajes pendientes) en la batería de 10.9.10.
 
-![Despacho con dispatch-service detenido](impl/tests/evidencia/compose-01-despacho-caido-503.png)
+![Despacho con dispatch-service detenido](../impl/tests/evidencia/compose-01-despacho-caido-503.png)
 
-![Despacho con el broker detenido: falta OD-000005](impl/tests/evidencia/compose-05-despacho-sin-orden-con-broker-caido.png)
+![Despacho con el broker detenido: falta OD-000005](../impl/tests/evidencia/compose-05-despacho-sin-orden-con-broker-caido.png)
 
-![Despacho tras reiniciar el broker: llega OD-000005](impl/tests/evidencia/compose-06-orden-llega-al-reiniciar-broker.png)
+![Despacho tras reiniciar el broker: llega OD-000005](../impl/tests/evidencia/compose-06-orden-llega-al-reiniciar-broker.png)
 
 **Qué cubre y qué no.** La batería de 193 pruebas se ejecutó en modo local (10.9.1 a 10.9.10 y 10.9.12); en ese modo todos los procesos escuchan en `127.0.0.1`, de modo que T-DAT-05a, T-GQL-13a y T-GQL-14 verifican allí el rechazo por secreto y la ausencia de rutas (401 y 404). La parte de red de esos casos (puerto no publicado, nombre no resoluble desde la red pública, sin salida a Internet) la comprueban las 28 pruebas de Compose. No se ejecutó dentro de los contenedores la batería completa de 193 pruebas ni la carga con límites de 1 CPU y 512 MB.
 

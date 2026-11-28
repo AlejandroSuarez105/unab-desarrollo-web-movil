@@ -1,4 +1,24 @@
-# La Fornace — Backend seguro (Unidad 2) — v3
+# La Fornace — Código de la aplicación
+
+Esta carpeta es el sistema que se ejecuta: backend, API Gateway, GraphQL Gateway, frontend integrado, Docker Compose, scripts y pruebas. Se construyó en la Evaluación 2 y se validó en la Evaluación 3; el informe de esa validación está en [`../informe-evaluacion-3/`](../informe-evaluacion-3/README.md).
+
+Todo está en una sola carpeta porque es **un solo programa**: Docker, los scripts y las pruebas buscan estas rutas. La tabla indica qué parte se hizo en cada evaluación.
+
+| Carpeta o archivo | Qué es | Evaluación |
+| --- | --- | --- |
+| `services/` | Los servicios del backend (auth, clients, inventory, orders, payments, dispatch, notifications), el API Gateway, el GraphQL Gateway y los simuladores de pago y correo. | 2 (en la 3 se agregaron los logs por contenedor) |
+| `frontend/` | Las 12 páginas web que consumen la API. | 2 (en la 3 se corrigieron `js/main.js` y `mis-pedidos.html`: INC-01 e INC-02) |
+| `common/` | Código compartido: acceso, secretos de Vault, base de datos y registros. | 2 (en la 3 se agregaron los logs de secreto aceptado o rechazado) |
+| `scripts/` | Levantar el sistema (`stack.py` local, `compose.py` Docker), cargar datos (`seed.py`) y preparar Vault, MongoDB y certificados. | 2 |
+| `scripts/resumen_e3.py`, `scripts/revisar_contratos.py` | Arman los resultados, la matriz y la revisión de contratos del informe de la Evaluación 3. | 3 |
+| `tests/` | Suites automáticas (seguridad, negocio, GraphQL, e2e, gateway, retención, Compose) con sus `resultados/` y `evidencia/`. | 2 (resultados actualizados con la regresión de la 3) |
+| `tests/validar_e3.py`, `tests/demo_contenedores.py` | Las 20 pruebas desde el navegador (PR01–PR20) y la demo de logs por contenedor. | 3 |
+| `carga/` | Pruebas de carga (C1–C9) y de fallos (F1–F7). | 2 |
+| `docker-compose.yml`, `Dockerfile.*`, `.env.example`, `.dockerignore` | Despliegue con Docker Compose. | 2 |
+| `probar_todo.py` | Corre todas las pruebas con un comando; con `--e3=RUNxx` corre las de la Evaluación 3. | 2 y 3 |
+| `GUIA-DE-PRUEBA.md` | Recorrido por la API con curl. | 2 |
+| `GUIA-EVIDENCIA-CONTENEDORES.md` | Cómo mostrar los logs de cada contenedor (video de seguimiento). | 3 |
+| `requirements.txt`, `requirements-test.txt` | Dependencias de Python. | 2 |
 
 Entrega del backend de Pizzería La Fornace: 7 sistemas privados con base de datos propia, API Gateway, GraphQL Gateway de solo lectura, administrador de secretos (HashiCorp Vault), MongoDB, cola de despacho por STOMP (Apache ActiveMQ), y simuladores de pago y de correo.
 
@@ -24,7 +44,7 @@ Con las dos formas se usan los mismos motores reales y el mismo código.
 
 `python probar_todo.py` (desde esta carpeta, con cualquier Python 3 instalado) crea `.venv`, instala las dependencias, ejecuta la batería local (193 pruebas) y después Docker Compose (28 pruebas), y escribe `ENVIAR-RESULTADOS.zip` con los resultados, las capturas y las versiones del entorno. Opciones: `--solo-local`, `--solo-compose`, `--sin-carga`, `--instalar-infra` (descarga Vault 1.18.5 y ActiveMQ 6.2.0 a `.herramientas`). MongoDB 7 (servicio), Java 17, Node y Docker Desktop deben estar instalados; el script informa lo que falte y cómo instalarlo.
 
-Evaluación 3: `python probar_todo.py --e3=RUN01` deja el sistema en el estado inicial, corre las 20 pruebas de los recorridos críticos desde el navegador (`tests/validar_e3.py`) y escribe `ENVIAR-E3-RUN01.zip`. El expediente está en [`../evaluacion-3/`](../evaluacion-3/README.md).
+Evaluación 3: `python probar_todo.py --e3=RUN01` deja el sistema en el estado inicial, corre las 20 pruebas de los recorridos críticos desde el navegador (`tests/validar_e3.py`) y escribe `ENVIAR-E3-RUN01.zip`. El expediente está en [`../informe-evaluacion-3/`](../informe-evaluacion-3/README.md).
 
 ## A. Docker Compose
 
